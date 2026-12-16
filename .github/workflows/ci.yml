@@ -45,9 +45,10 @@ jobs:
           if grep -q avx512f /proc/cpuinfo && grep -q avx512dq /proc/cpuinfo && grep -q avx512vl /proc/cpuinfo; then
             AVX512_FLAGS="-mavx512f -mavx512dq -mavx512vl"
           fi
-          g++ -O3 -std=c++20 -ffp-contract=off -shared -fPIC -Iinclude $CLMUL_FLAGS src/native/zklut_native.cpp -o build/zklut_native_scalar.so -pthread
-          g++ -O3 -std=c++20 -ffp-contract=off -shared -fPIC -Iinclude $AVX2_FLAGS $CLMUL_FLAGS src/native/zklut_native.cpp -o build/zklut_native_avx2.so -pthread
-          g++ -O3 -std=c++20 -ffp-contract=off -shared -fPIC -Iinclude $AVX512_FLAGS $CLMUL_FLAGS src/native/zklut_native.cpp -o build/zklut_native_avx512.so -pthread
+          g++ -O3 -std=c++20 -ffp-contract=off -DZKLUT_FORCE_SCALAR -mno-avx2 -mno-avx512f -shared -fPIC -Wl,-Bsymbolic -Iinclude $CLMUL_FLAGS src/native/zklut_native.cpp -o build/zklut_native_scalar.so -pthread
+          g++ -O3 -std=c++20 -ffp-contract=off -shared -fPIC -Wl,-Bsymbolic -Iinclude $AVX2_FLAGS $CLMUL_FLAGS src/native/zklut_native.cpp -o build/zklut_native_avx2.so -pthread
+          g++ -O3 -std=c++20 -ffp-contract=off -shared -fPIC -Wl,-Bsymbolic -Iinclude $AVX512_FLAGS $CLMUL_FLAGS src/native/zklut_native.cpp -o build/zklut_native_avx512.so -pthread
+          python3 -c 'import ctypes; print("SIMD levels:", {p: ctypes.CDLL(p).zklut_simd_level() for p in ("build/zklut_native_scalar.so", "build/zklut_native_avx2.so", "build/zklut_native_avx512.so")})'
 
       - name: Verify Lean 4.37.0 Pure-Init T1-T4 Tower & Axiom Gate
         run: |

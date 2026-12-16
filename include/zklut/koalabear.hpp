@@ -21,13 +21,13 @@
 #endif
 #endif
 
-#if defined(__AVX512F__)
+#if !defined(ZKLUT_FORCE_SCALAR) && defined(__AVX512F__)
 #define ZKLUT_HAS_AVX512 1
 #else
 #define ZKLUT_HAS_AVX512 0
 #endif
 
-#if defined(__AVX2__)
+#if !defined(ZKLUT_FORCE_SCALAR) && defined(__AVX2__)
 #define ZKLUT_HAS_AVX2 1
 #else
 #define ZKLUT_HAS_AVX2 0

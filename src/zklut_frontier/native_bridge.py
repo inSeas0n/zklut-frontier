@@ -196,7 +196,7 @@ def build_native_dlls(force: bool = False) -> dict[str, Path]:
     posix_targets: dict[str, tuple[Path, list[str]]] = {
         "avx512": (AVX512_DLL, avx512_flags + clmul_flags),
         "avx2": (AVX2_DLL, avx2_flags + clmul_flags),
-        "scalar": (SCALAR_DLL, list(clmul_flags)),
+        "scalar": (SCALAR_DLL, ["-DZKLUT_FORCE_SCALAR", *clmul_flags]),
     }
     for _name, (so_path, arch_flags) in posix_targets.items():
         if so_path.is_file() and not force:
@@ -208,6 +208,7 @@ def build_native_dlls(force: bool = False) -> dict[str, Path]:
             "-ffp-contract=off",
             "-shared",
             "-fPIC",
+            "-Wl,-Bsymbolic",
             f"-I{inc}",
             *arch_flags,
             str(src),
