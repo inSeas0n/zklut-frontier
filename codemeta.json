@@ -7,6 +7,7 @@
   "dateModified": "2026-12-16",
   "description": "Proof-Carrying Post-Quantum Lookup-Native zkML (K(4) FWHT16 + WH-LogUp-GKR + F_{p^4} Affine-Combiner BaseFold + Pure-Init Lean 4.37.0 + C++20 AVX-512, strictly 0 B GPU).",
   "codeRepository": "https://github.com/inSeas0n/zklut-frontier",
+  "identifier": "https://doi.org/10.5281/zenodo.25274222",
   "url": "https://jordanendres.com",
   "license": [
     "https://spdx.org/licenses/MIT",

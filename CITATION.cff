@@ -11,6 +11,14 @@ authors:
     email: "jdendres93@gmail.com"
 url: "https://jordanendres.com"
 repository-code: "https://github.com/inSeas0n/zklut-frontier"
+doi: "10.5281/zenodo.25274222"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25274222"
+    description: "Zenodo v1.0.0 version DOI"
+  - type: doi
+    value: "10.5281/zenodo.25274221"
+    description: "Zenodo concept DOI (all versions)"
 license:
   - MIT
   - CC0-1.0
