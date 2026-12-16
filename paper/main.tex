@@ -1,37 +1,31 @@
 % SPDX-License-Identifier: CC-BY-4.0
-\documentclass[10pt]{article}
-\usepackage{jdendres-report}
-\setlength{\headheight}{19pt}
+\documentclass[9pt,letterpaper]{article}
+\usepackage[nature]{jdendres-report}
 \usepackage{tikz}
-\linespread{1.05}
-\setlength{\parskip}{3pt plus 0.8pt minus 0.5pt}
-\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
-\setlength{\floatsep}{6pt plus 2pt minus 1pt}
-\setlength{\intextsep}{7pt plus 2pt minus 1pt}
-\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{3.5pt plus 1pt}
-\titlespacing*{\subsection}{0pt}{8.5pt plus 2pt minus 1pt}{2.5pt plus 1pt}
-\tcbset{jdformalbase/.append style={top=5.5pt,bottom=5.5pt,before skip=5.5pt,after skip=5.5pt}}
-\setlist{leftmargin=1.35em,itemsep=1pt,topsep=1.5pt,parsep=0.3pt}
 
-\jdCategory{TECHNICAL MONOGRAPH}
+\jdCategory{PROOF-CARRYING POST-QUANTUM LOOKUP-NATIVE zkML}
 \jdVersion{v1.0.0}
 \jdDate{December 16, 2026}
 \jdRunningTitle{ZKLUT-Frontier: Proof-Carrying Post-Quantum Lookup-Native zkML}
 \jdRepo{https://github.com/inSeas0n/zklut-frontier}{github.com/inSeas0n/zklut-frontier}
 \jdDoi{https://doi.org/10.5281/zenodo.25274222}{10.5281/zenodo.25274222}
 \jdWeb{https://jordanendres.com}{jordanendres.com}
+\jdVerify{24 Lean~4.37.0 Thms + 3 Certs $\cdot$ 8/8 Neg}
+\jdLicense{MIT / CC0-1.0 / CC-BY-4.0}
+\jdMetric{104.48-bit PQ $\mathbb{F}_{p^4}$ $\cdot$ 3.92$\times$ vs.\ Sable}
 \jdTitle{ZKLUT-Frontier: Proof-Carrying Post-Quantum Lookup-Native zkML via Kerdock $K(4)$ $\mathrm{FWHT}_{16}$, Stage-Collapsed WH-LogUp-GKR, and $\mathbb{F}_{p^4}$ Affine-Combiner BaseFold}
+
+\jdSummary{Post-quantum verifiable LLM inference (zkML) confronts four structural barriers: dense weight polynomial commitments scaling as $M \times K$, a severe characteristic-2 binary carry-adder tax in $\mathrm{GF}(2^{128})$, classical scalar proximity-gap failure over degree-4 KoalaBear $\mathbb{F}_{p^4}$ ($-57.52$ bits), and unguarded modular fixed-point shift forgeries. Here we introduce \textbf{ZKLUT-Frontier} (\texttt{v1.0.0}), a CPU-only (\texttt{0~B} GPU) proof-carrying, lookup-native post-quantum zkML engine. We fuse Kerdock $K(4)$ $8\times$ sign-twisted $\mathrm{FWHT}_{16}$ lookup layers with batch-commuting folding and stage-collapsed \texttt{WH-LogUp-GKR} (cutting committed weight elements up to \textbf{16.0$\times$} at $S=1$ and \textbf{3.2$\times$--4.0$\times$} on real \texttt{Qwen2.5-7B} blocks), paired with a dual-mode (\texttt{open\_weight} / \texttt{zk\_blinded}) $\mathbb{F}_{p^4}$ Affine-Combiner BaseFold PCS reaching \textbf{104.48-bit} ($\rho=1/2, q=162$) and \textbf{104.19-bit} ($\rho=1/4, q=81$) post-quantum soundness at $n=2^{24}$ with $30$-bit PoW. A pure \texttt{Init}-only Lean~4.37.0 tower (\textbf{24/24} audited theorems, 48 total, \textbf{8/8} failing negative controls at \texttt{rc=1}, \textbf{3/3} emitted layer certs) and \textbf{9/9} Z3/SymPy checks formally close both Sable's left-shift attack and a newly discovered loose right-shift forgery (\texttt{Z3-3a}). Our header-only C++20 \texttt{AVX-512F} engine achieves up to \textbf{3.92$\times$} vs.\ \texttt{Sable-Fp8} and \textbf{2.01$\times$} vs.\ \texttt{Sable-Fp4-Affine}, measures a \textbf{4{,}902.7$\times$} $\mathrm{GF}(2^{128})$ carry tax, rejects \textbf{10/10} red-team forgeries, verifies ZK indistinguishability (KS $p=0.7246$), and attains \textbf{93.65\%} greedy match on 24-layer \texttt{Qwen2.5-0.5B} ($S=8$) and \textbf{0.998642} cosine on \texttt{Qwen2.5-7B} ($S=5$), while charting honest $S=8$, $B=256$, and 8T shard crossovers.}
 
 \begin{document}
 \jdMakeTitle
 
-\begin{jdabstract}
-Post-quantum verifiable inference of large language models (zkML) confronts four structural barriers: (1) dense matrix polynomial commitments scale linearly with uncompressed weight dimensions $M \times K$; (2) characteristic-2 binary extension fields ($\mathrm{GF}(2^{128})$) impose a severe carry-adder circuit tax on signed integer accumulation; (3) classical scalar Johnson-regime proximity gaps fail 100-bit security over degree-4 KoalaBear extensions ($\mathbb{F}_{p^4}$ at $-57.52$ bits), forcing prior small-field sumcheck provers such as Sable onto degree-8 extensions ($\mathbb{F}_{p^8}$); and (4) unguarded fixed-point left and right arithmetic shifts modulo $p$ admit silent wrap-around forgeries.
-
-We present \textbf{ZKLUT-Frontier} (\texttt{v1.0.0}; Version DOI \texttt{10.5281/\allowbreak zenodo.25274222}, Concept DOI \texttt{10.5281/\allowbreak zenodo.25274221}), a proof-carrying, lookup-native, strictly CPU-only (\texttt{0~B} GPU) post-quantum zkML engine uniting four verified components. First, we fuse Nordstrom--Robinson / Kerdock $K(4)$ $8\times$ sign-twisted $\mathrm{FWHT}_{16}$ lookup linear layers with batch-commuting folding and stage-collapsed Weighted-Histogram LogUp-GKR (\texttt{WH-LogUp-GKR}), reducing committed weight elements by up to \textbf{16.0$\times$} ($S=1$) and \textbf{3.2$\times$--4.0$\times$} on real Qwen2.5-7B blocks ($S \in \{4,5\}$). Second, we instantiate a dual-mode (\texttt{open\_weight} and \texttt{zk\_blinded}) KoalaBear $\mathbb{F}_{p^4}$ Affine-Combiner BaseFold polynomial commitment scheme achieving \textbf{104.48-bit} ($\rho=1/2, q=162$) and \textbf{104.19-bit} ($\rho=1/4, q=81$) post-quantum soundness at $n=2^{24}$ with $30$-bit PoW, replacing $\mathbb{F}_{p^8}$'s 27 base-field multiplications with 9-mul $\mathbb{F}_{p^4}$ Karatsuba arithmetic. Third, we formalize a pure \texttt{Init}-only Lean~4.37.0 proof tower (\textbf{24/24} audited headline theorems across 48 total in 4 modules, \texttt{0} Mathlib, \texttt{0 sorryAx}, \texttt{0 native\_decide}, \texttt{0 grind}, paired with \textbf{8/8} failing negative controls at \texttt{rc=1} and \textbf{3/3} emitted standalone per-layer certificates) alongside a \textbf{9/9} Z3/SymPy suite that discovers and formally closes a live loose right-shift forgery (\texttt{Z3-3a}) in addition to Sable Remark~1's left-shift attack. Fourth, we ship a zero-dependency header-only C++20 \texttt{AVX-512F} / \texttt{AVX2} / scalar engine with \texttt{0} mod-$p$ drift and bit-exact BLAKE3 parity against Python, empirically demonstrating up to \textbf{3.92$\times$} speedup vs.\ \texttt{Sable-Fp8} and \textbf{2.01$\times$} vs.\ \texttt{Sable-Fp4-Affine} on $512\times 512$ 1T sweeps, a \textbf{4,902.7$\times$} $\mathrm{GF}(2^{128})$ carry tax vs.\ KoalaBear, \textbf{10/10} cryptographic red-team forgery rejections, ZK statistical indistinguishability (KS $p=0.7246$), \textbf{93.65\%} greedy match and \textbf{31.5038} WikiText-2 PPL on 24-layer real-weight \texttt{Qwen2.5-0.5B} ($S=8$), and \textbf{0.998642} hidden cosine on \texttt{Qwen2.5-7B} ($S=5$), while explicitly reporting honest regime crossovers at $S=8$, $B=256$, and thin 8-thread row shards.
-\end{jdabstract}
-
-\jdkpistrip{24 Lean + 8 Neg}{Pure \texttt{Init} 4.37.0 (48 tot) + 3 certs}{104.48-bit PQ}{$\mathbb{F}_{p^4}$ Affine PCS (vs.\ $-57.52$b)}{3.92$\times$ / 16.0$\times$}{vs.\ \texttt{Sable-Fp8} (2.01$\times$ \texttt{Fp4})}{93.65\% / 0.9986}{Qwen2.5 24L match \& 7B cos}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{assets/fig1_zklut_hybrid.pdf}
+\jdcaptiontwo{ZKLUT-Frontier post-quantum lookup-native zkML architecture, prover crossover scaling, and dual-mode BaseFold proof sizes.}{\textbf{a}, Kerdock $K(4)$ lookup prism flowing into three verified CPU-only (\texttt{0~B} GPU) stages: single-\texttt{ZMM} zero-multiplication $8\times \mathrm{FWHT}_{16}$ with batch-commuting folding (up to \textbf{16.0$\times$} weight-commit reduction; \texttt{0/4{,}099} KoalaBear field diffs), stage-collapsed $G\times 256$ \texttt{WH-LogUp-GKR} with shift-tight SRA anti-forgery (\texttt{93.65\%} 24-layer \texttt{Qwen2.5-0.5B} match), and dual-mode $\mathbb{F}_{p^4}$ Affine-Combiner BaseFold (\textbf{104.48-bit} PQ soundness vs.\ $-57.52$-bit scalar BCIKS; 9-mul Karatsuba vs.\ 27-mul $\mathbb{F}_{p^8}$; ZK KS $p=0.725$). \textbf{b}, Native C++20 \texttt{AVX-512F} $512\times 512$ 1T prover speedup ($B=16$) across residual stages $S \in \{1,2,4,5,8\}$ against \texttt{Sable-Fp8} (peaking at \textbf{3.92$\times$}) and ablated \texttt{Sable-Fp4-Affine} (up to \textbf{1.86$\times$}), highlighting the honest $S=8$ crossover. \textbf{c}, Native $\mathbb{F}_{p^4}$ Affine BaseFold proof size (KiB) across witness sizes $n \in \{2^{10}, 2^{12}, 2^{14}\}$ comparing $\rho=1/2$ ($q=162$) vs.\ $\rho=1/4$ ($q=81$) in both \texttt{open\_weight} and \texttt{zk\_blinded} modes.}
+\label{fig:hero}
+\end{figure*}
 
 % ============================================================================
 \section{Introduction, Threat Model \& Four Hard Walls}
@@ -59,7 +53,7 @@ We consider a computationally bounded, potentially quantum adversary acting as a
 
 Figure~\ref{fig:arch} summarizes the end-to-end ZKLUT-Frontier pipeline. Every linear layer replaces dense $M \times K$ weight matrices ($K = 16G$) with $S$-stage residual Kerdock $K(4)$ uint8 codeword tensors $C \in \{0,\dots,255\}^{M \times G \times S}$ paired with integer stage scales $\gamma_0, \dots, \gamma_{S-1} \in \mathbb{F}_p$.
 
-\begin{figure}[tbp]
+\begin{figure*}[!tb]
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[>=stealth, font=\sffamily\footnotesize]
@@ -70,12 +64,12 @@ Figure~\ref{fig:arch} summarizes the end-to-end ZKLUT-Frontier pipeline. Every l
 
   % Bottom row: Weight & histogram path
   \node[draw=GRBorder, fill=GRMist, rounded corners=3pt, line width=0.7pt, align=center, minimum width=3.1cm, minimum height=1.15cm] (codes) at (0, 0) {\textbf{$K(4)$ Code Tensor}\\$C \in [0..255]^{M \times G \times S}$\\($16/S\times$ commit win)};
-  \node[draw=GRGreen, fill=GRMist, rounded corners=3pt, line width=0.8pt, align=center, minimum width=3.3cm, minimum height=1.15cm] (hist) at (4.3, 0) {\textbf{Stage-Collapsed Hist.}\\$H[g,k] = \sum_{i,s} \mathbb{1}_{C=k} w_{i,s}$\\$H \in \mathbb{F}_{p^4}^{G \times 256}$};
-  \node[draw=GRGreen, fill=GRMist, rounded corners=3pt, line width=0.8pt, align=center, minimum width=3.5cm, minimum height=1.15cm] (logup) at (8.9, 0) {\textbf{WH-LogUp-GKR}\\Batch-Inv Rational Check\\$\sum \frac{w}{z-\beta g - c} = \sum \frac{H[g,k]}{z-\beta g - k}$};
+  \node[draw=GRGreen, fill=AGGreenSoft, rounded corners=3pt, line width=0.8pt, align=center, minimum width=3.3cm, minimum height=1.15cm] (hist) at (4.3, 0) {\textbf{Stage-Collapsed Hist.}\\$H[g,k] = \sum_{i,s} \mathbb{1}_{C=k} w_{i,s}$\\$H \in \mathbb{F}_{p^4}^{G \times 256}$};
+  \node[draw=GRGreen, fill=AGGreenSoft, rounded corners=3pt, line width=0.8pt, align=center, minimum width=3.5cm, minimum height=1.15cm] (logup) at (8.9, 0) {\textbf{WH-LogUp-GKR}\\Batch-Inv Rational Check\\$\sum \frac{w}{z-\beta g - c} = \sum \frac{H[g,k]}{z-\beta g - k}$};
 
   % Right side: Dot check + Affine BaseFold + Lean Cert
   \node[draw=GRInk, fill=white, rounded corners=3pt, line width=0.9pt, align=center, minimum width=3.3cm, minimum height=1.2cm] (pcs) at (13.4, 1.15) {\textbf{$\mathbb{F}_{p^4}$ Affine BaseFold}\\$\langle H, T \rangle = \tilde{Y}(r_t, r_i)$\\Dual-Mode Open / ZK\\$\ge 104$-bit PQ Sound};
-  \node[draw=AnthroClay, fill=AnthroIvory, rounded corners=3pt, line width=0.8pt, align=center, minimum width=7.6cm, minimum height=0.95cm] (lean) at (6.6, -1.70) {\textbf{Pure-\texttt{Init} Lean 4.37.0 Certs \& Shift-Tight SRA}\\Wrap-Free ($2A < p$), $MGS < p$, $|2^k c| \le 2^{29}$};
+  \node[draw=AGGoldInk, fill=AGGoldSoft, rounded corners=3pt, line width=0.8pt, align=center, minimum width=7.6cm, minimum height=0.95cm] (lean) at (6.6, -1.70) {\textbf{Pure-\texttt{Init} Lean 4.37.0 Certs \& Shift-Tight SRA}\\Wrap-Free ($2A < p$), $MGS < p$, $|2^k c| \le 2^{29}$};
 
   % Arrows
   \draw[->, line width=0.8pt, color=GRInk] (xin) -- (bfold);
@@ -84,12 +78,12 @@ Figure~\ref{fig:arch} summarizes the end-to-end ZKLUT-Frontier pipeline. Every l
   \draw[->, line width=0.8pt, color=GRInk] (hist) -- (logup);
   \draw[->, line width=0.8pt, color=GRBlue] (fwht.east) -- (11.2, 2.3) -- (11.2, 1.45) -- (pcs.west |- 0, 1.45);
   \draw[->, line width=0.8pt, color=GRGreen] (logup.east) -- (11.2, 0) -- (11.2, 0.85) -- (pcs.west |- 0, 0.85);
-  \draw[->, line width=0.75pt, dashed, color=AnthroClay] (codes.south) -- (0, -1.70) -- (lean.west);
-  \draw[->, line width=0.75pt, dashed, color=AnthroClay] (lean.east) -- (13.4, -1.70) -- (pcs.south);
+  \draw[->, line width=0.75pt, dashed, color=AGGoldInk] (codes.south) -- (0, -1.70) -- (lean.west);
+  \draw[->, line width=0.75pt, dashed, color=AGGoldInk] (lean.east) -- (13.4, -1.70) -- (pcs.south);
 \end{tikzpicture}}
 \caption{End-to-end ZKLUT-Frontier protocol pipeline. Batch-commuting linearity collapses $B$ activation tokens into a single $O(G)$ pass of $8\times$ sign-twisted $\mathrm{FWHT}_{16}$ over KoalaBear $\mathbb{F}_{p^4}$, while stage-collapsed \texttt{WH-LogUp-GKR} folds $M \cdot G \cdot S$ code entries into a compact $G \times 256$ weighted histogram proved under dual-mode $\mathbb{F}_{p^4}$ Affine-Combiner BaseFold and per-layer Lean~4.37.0 parameter certificates.}
 \label{fig:arch}
-\end{figure}
+\end{figure*}
 
 \subsection{KoalaBear Extension Tower \& Exact Kerdock \texorpdfstring{$K(4)$ $\mathrm{FWHT}_{16}$}{K(4) FWHT16}}
 
@@ -101,7 +95,10 @@ Each 16-dimensional weight sub-block draws codewords $w_c \in \{-1, +1\}^{16}$ f
 \end{equation}
 where the 8 canonical bent coset masks are $m_{0..7} = (\texttt{0x0000},\allowbreak \texttt{0x6AC0},\allowbreak \texttt{0xC6A0},\allowbreak \texttt{0x24E8},\allowbreak \texttt{0x7228},\allowbreak \texttt{0xB848},\allowbreak \texttt{0x1E88},\allowbreak \texttt{0x5C60})$. For any input block $f \in \mathbb{F}_{p^4}^{16}$, all 256 exact inner products $\langle w_c, f \rangle$ are computed with \emph{zero multiplications} via 8 sign-twisted 16-point Fast Walsh--Hadamard Transforms $\mathrm{FWHT}_{16}$ followed by negation of the upper 128 entries: $\mathrm{LUT}_{256}(f) = [T_0, \dots, T_{127}, -T_0, \dots, -T_{127}]$. Because $\mathrm{LUT}_{256}(\cdot, c)$ is linear in $f$, folding a batch of $B$ tokens by the multilinear challenge weights $\mathrm{eq}(r_t, t)$ \emph{before} applying $\mathrm{FWHT}_{16}$ yields exact algebraic identity:
 \begin{equation}
-  \sum_{t=0}^{B-1} \mathrm{eq}(r_t, t)\,\mathrm{LUT}_{256}(X_{t,g}, c) \;=\; \mathrm{LUT}_{256}\!\left(\sum_{t=0}^{B-1} \mathrm{eq}(r_t, t)\,X_{t,g},\; c\right) \pmod p.
+\begin{aligned}
+  &\sum_{t=0}^{B-1} \mathrm{eq}(r_t, t)\,\mathrm{LUT}_{256}(X_{t,g}, c) \\
+  &\qquad \equiv \mathrm{LUT}_{256}\!\left(\sum_{t=0}^{B-1} \mathrm{eq}(r_t, t)\,X_{t,g},\; c\right) \pmod p.
+\end{aligned}
 \end{equation}
 This collapses $B$ per-token LUT constructions into a single $O(G)$ pass of $8\times \mathrm{FWHT}_{16}$.
 
@@ -113,7 +110,10 @@ For a linear layer $Y_{t,i} = \sum_{g=0}^{G-1} \sum_{s=0}^{S-1} \gamma_s\,\mathr
 \end{equation}
 By the stage-collapsed histogram identity (Lean \texttt{T2}), $\tilde{Y}(r_t, r_i) = \sum_{g=0}^{G-1} \sum_{k=0}^{255} H[g, k]\,T_{\text{fold}}[g, k]$, where $T_{\text{fold}}[g] = \mathrm{LUT}_{256}(x'_g)$ is the batch-folded LUT. To prove that $H$ was honestly aggregated from the committed code tensor $C$ without any tampered bin or out-of-range index $c^* \ge 256$, we apply a weighted LogUp-GKR~\cite{haboeck2022logup,papini2023logupgkr} fractional identity at domain-separated Fiat--Shamir challenges $(z, \beta) \in \mathbb{F}_{p^4}^2$:
 \begin{equation}
-  \sum_{g=0}^{G-1} \sum_{i=0}^{M-1} \sum_{s=0}^{S-1} \frac{\mathrm{eq}(r_i, i)\,\gamma_s}{z - \beta g - C_{i,g,s}} \;=\; \sum_{g=0}^{G-1} \sum_{k=0}^{255} \frac{H[g, k]}{z - \beta g - k}.
+\begin{aligned}
+  &\sum_{g=0}^{G-1} \sum_{i=0}^{M-1} \sum_{s=0}^{S-1} \frac{\mathrm{eq}(r_i, i)\,\gamma_s}{z - \beta g - C_{i,g,s}} \\
+  &\qquad = \sum_{g=0}^{G-1} \sum_{k=0}^{255} \frac{H[g, k]}{z - \beta g - k}.
+\end{aligned}
 \end{equation}
 All $256$ denominators per block $g$ are inverted using Montgomery's batch inversion trick ($1$ inversion plus $3 \cdot 255$ multiplications in $\mathbb{F}_{p^4}$), and chunking enforces $M \cdot G \cdot S < p$ so no nonzero multiplicity can wrap modulo $p$. In \texttt{zk\_blinded} mode, the prover commits a random mask vector $r_{\text{mask}} \in \mathbb{F}_{p^4}^{G \times 256}$, absorbs $m_{\text{val}} = \langle r_{\text{mask}}, T_{\text{fold}} \rangle$, squeezes $\rho_m$, and proves $\langle H + \rho_m r_{\text{mask}}, T_{\text{fold}} \rangle = \tilde{Y}(r_t, r_i) + \rho_m m_{\text{val}}$.
 
@@ -121,11 +121,11 @@ All $256$ denominators per block $g$ are inverted using Montgomery's batch inver
 
 Classical BaseFold~\cite{zeilberger2024basefold} folds Reed--Solomon codewords using a scalar challenge $f_{\text{even}}(y) + \alpha f_{\text{odd}}(y)$, inheriting BCIKS's $O(n^2/q)$ Johnson-regime proximity error that breaks $\mathbb{F}_{p^4}$. Adopting Chiesa--Weissenberg--Yogev--Zheng's \textbf{Affine Combiners for Reed--Solomon Proximity Gaps}~\cite{chiesa2026affine} (Theorem~1), each folding round samples \emph{two} independent challenges $(\alpha_r, \beta_r) \in \mathbb{F}_{p^4}^2$ and folds via
 \begin{equation}
-  f^{(r+1)}(y) \;=\; f_{\text{even}}^{(r)}(y) + (\alpha_r + \beta_r y)\,f_{\text{odd}}^{(r)}(y), \qquad y = x^2,
+  f^{(r+1)}(y) = f_{\text{even}}^{(r)}(y) + (\alpha_r + \beta_r y)\,f_{\text{odd}}^{(r)}(y),\quad y = x^2,
 \end{equation}
 over multiplicative cosets $g_r H_r$ with $g_{r+1} = g_r^2$. The polynomial degree satisfies the exact recurrence $D_{r+1} = \lfloor (D_r + 1)/2 \rfloor$ (verified symbolically in \texttt{SymPy-2}), while each sumcheck round transmits a 3-element triple $(s_0, s_1, s_{\text{sh}}) \in \mathbb{F}_{p^4}^3$ capturing the even sum, odd sum, and shifted odd sum so the verifier updates the claim via $(1 - z_r) s_0 + z_r s_1 = c_r$ and $c_{r+1} = s_0 + \alpha_r s_1 + \beta_r s_{\text{sh}}$. In \texttt{zk\_blinded} mode, the prover pads each committed polynomial with $q_{\text{pad}} = \max(q + 4, 16)$ uniform random high-degree coefficients (giving $q$-query hiding on the coset), attaches 128-bit salts to every BLAKE3~\cite{oconnor2020blake3} Merkle leaf, commits a fresh masking polynomial $r$ with root $\mathrm{root}_r$ and evaluation $r(z)$, and folds the combined codeword $f + \rho_{\text{zk}} r$.
 
-For full transformer inference, \texttt{src/zklut\_frontier/transformer\_fo.py} implements bit-exact integer Qwen2.5 execution $F_{\mathcal{O}}$~\cite{qwen2024qwen25} with zero floating-point steps: a \texttt{Q10} residual stream ($1.0 \equiv 1024$) with per-token dynamic power-of-two exponents, exact $8\times \mathrm{FWHT}_{16}$ $K(4)$ projections, deterministic static integer lookup tables (\texttt{inv\_sqrt} $[1024]$ in Q14, \texttt{silu} $[4096]$ in Q10, \texttt{exp} $[512]$ in Q10, \texttt{recip} $[4096]$ in Q14, and \texttt{RoPE} Q14 $\cos/\sin$), chunked range-difference \texttt{argmax} LogUp, and shift-tight bounded arithmetic shifts (SRA) closing both left- and right-shift wrap attacks.
+For full transformer inference, \texttt{src/\allowbreak zklut\_\allowbreak frontier/\allowbreak transformer\_\allowbreak fo.py} implements bit-exact integer Qwen2.5 execution $F_{\mathcal{O}}$~\cite{qwen2024qwen25} with zero floating-point steps: a \texttt{Q10} residual stream ($1.0 \equiv 1024$) with per-token dynamic power-of-two exponents, exact $8\times \mathrm{FWHT}_{16}$ $K(4)$ projections, deterministic static integer lookup tables (\texttt{inv\_sqrt} $[1024]$ in Q14, \texttt{silu} $[4096]$ in Q10, \texttt{exp} $[512]$ in Q10, \texttt{recip} $[4096]$ in Q14, and \texttt{RoPE} Q14 $\cos/\sin$), chunked range-difference \texttt{argmax} LogUp, and shift-tight bounded arithmetic shifts (SRA) closing both left- and right-shift wrap attacks.
 
 % ============================================================================
 \section{Formal Verification Tower: Pure-\texttt{Init} Lean 4.37.0 \& Z3/SymPy}
@@ -133,27 +133,30 @@ For full transformer inference, \texttt{src/zklut\_frontier/transformer\_fo.py} 
 
 ZKLUT-Frontier enforces a three-tier verification hierarchy (Figure~\ref{fig:verify}): \textbf{Tier~1a} comprises a pure \texttt{Init}-only Lean~4.37.0~\cite{demoura2021lean4} tower compiled under \texttt{-D warningAsError=true -D warn.sorry=true} (\texttt{0} Mathlib, \texttt{0 sorryAx}, \texttt{0 native\_decide}, \texttt{0 Lean.ofReduceBool}, \texttt{0 grind}, with every \texttt{\#print axioms} check strictly $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ or empty), paired with \textbf{8/8} failing negative controls (\texttt{rc = 1}) and \textbf{3/3} emitted standalone per-layer certificates; \textbf{Tier~1b} comprises a \textbf{9/9} Z3~\cite{demoura2008z3} and SymPy suite enforcing anti-vacuity (\texttt{premises=sat}, \texttt{negation=unsat}) plus live forgery witnesses; and \textbf{Tier~2} comprises bit-exact cross-ISA C++20/Python parity and \textbf{10/10} cryptographic red-team tests.
 
-\begin{figure}[tbp]
+\begin{figure*}[!tb]
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[>=stealth, font=\sffamily\footnotesize]
   \node[draw=GRBlue, fill=GRBlueSoft, rounded corners=3pt, line width=0.8pt, align=center, minimum width=4.4cm, minimum height=1.55cm] (t1a) at (0, 0) {\textbf{Tier 1a: Lean 4.37.0 (\texttt{Init} Only)}\\4 modules: \textbf{24/24} audited (48 tot)\\\textbf{8/8} neg controls (\texttt{rc = 1})\\\textbf{3/3} emitted Qwen2.5 layer certs};
-  \node[draw=GRGreen, fill=GRMist, rounded corners=3pt, line width=0.8pt, align=center, minimum width=4.4cm, minimum height=1.55cm] (t1b) at (5.3, 0) {\textbf{Tier 1b: Z3 SMT \& SymPy}\\\textbf{9/9} checks (anti-vacuity + \texttt{unsat})\\Discovered \texttt{Z3-3a} loose right-shift\\Exact rational $\ge 104$b PQ proof};
-  \node[draw=AnthroClay, fill=AnthroIvory, rounded corners=3pt, line width=0.8pt, align=center, minimum width=4.5cm, minimum height=1.55cm] (t2) at (10.7, 0) {\textbf{Tier 2: Native Parity \& Red-Team}\\C++20 \texttt{AVX-512F}/\texttt{AVX2}/Scalar == Py\\\textbf{10/10} cryptographic forgeries rejected\\ZK KS $p = 0.7246$ ($48/48$ unique)};
+  \node[draw=GRGreen, fill=AGGreenSoft, rounded corners=3pt, line width=0.8pt, align=center, minimum width=4.4cm, minimum height=1.55cm] (t1b) at (5.3, 0) {\textbf{Tier 1b: Z3 SMT \& SymPy}\\\textbf{9/9} checks (anti-vacuity + \texttt{unsat})\\Discovered \texttt{Z3-3a} loose right-shift\\Exact rational $\ge 104$b PQ proof};
+  \node[draw=AGGoldInk, fill=AGGoldSoft, rounded corners=3pt, line width=0.8pt, align=center, minimum width=4.5cm, minimum height=1.55cm] (t2) at (10.7, 0) {\textbf{Tier 2: Native Parity \& Red-Team}\\C++20 \texttt{AVX-512F}/\texttt{AVX2}/Scalar == Py\\\textbf{10/10} cryptographic forgeries rejected\\ZK KS $p = 0.7246$ ($48/48$ unique)};
 
   \draw[<->, line width=0.8pt, color=GRSlate] (t1a.east) -- (t1b.west);
   \draw[<->, line width=0.8pt, color=GRSlate] (t1b.east) -- (t2.west);
 \end{tikzpicture}}
 \caption{Three-tier verification architecture of ZKLUT-Frontier. Every formal boundary is cross-checked by kernel-checked Lean~4.37.0 theorems, Z3 counterexample/unsat proofs, and adversarial red-team falsification.}
 \label{fig:verify}
-\end{figure}
+\end{figure*}
 
 \subsection{Core Formalized Theorems (\texttt{T1}--\texttt{T4})}
 
 \begin{theorem}[{KoalaBear $K(4)$ $\mathrm{FWHT}_{16}$ Exactness \& Batch-Commuting Linearity; \texttt{KoalaBearAndK4.lean}}]
 For $p = 2^{31} - 2^{24} + 1 = 2{,}130{,}706{,}433$ with $(p-1) = 127 \cdot 2^{24}$, the $8\times$ sign-twisted $\mathrm{FWHT}_{16}$ operator \texttt{k4Lut256} agrees identically with the direct 16-lane bipolar dot product \texttt{k4DirectDot} across all $16 \times 256 = 4{,}096$ standard basis and codeword pairs (\texttt{k4\_fwht16\_\allowbreak exact\_on\_all\_16\_\allowbreak basis\_and\_256\_\allowbreak codewords}). Moreover, for every codeword $c \in [0..255]$ and every finite weighted activation batch $\{(w_t, x_t)\}$,
 \begin{equation}
-  \left(\sum_t w_t\,\mathrm{k4Lut256}(x_t, c)\right) \bmod p \;=\; \mathrm{k4Lut256}\!\left(\sum_t w_t\,x_t,\; c\right) \bmod p.
+\begin{aligned}
+  &\left(\sum_t w_t\,\mathrm{k4Lut256}(x_t, c)\right) \bmod p \\
+  &\qquad = \mathrm{k4Lut256}\!\left(\sum_t w_t\,x_t,\; c\right) \bmod p.
+\end{aligned}
 \end{equation}
 \end{theorem}
 
@@ -179,9 +182,9 @@ Whenever $|a - b| < p$ and $a - b = q \cdot p$, necessarily $a = b$ over $\mathb
 \begin{theorem}[{$\mathbb{F}_{p^4}$ Affine-Combiner $\ge 104$-Bit PQ Soundness \& ZK Mask Linearity; \texttt{AffineBaseFoldSoundness.lean}}]
 Let $q_4 = p^4$ and $n_{\text{RS}} = 2^{24}$. Exact pure-\texttt{Nat} cross-multiplied kernel certification proves:
 \begin{align}
-  \varepsilon_{\text{aff}}(\rho=\tfrac{1}{2}, \eta=\tfrac{1}{50}) &= \frac{4}{\eta q_4} + \frac{2^{14} n_{\text{RS}}^2}{\rho^3 \eta^{10} q_4^2} < 2^{-116}, \\
-  \bigl(\tfrac{7272}{10000}\bigr)^{162} \cdot 2^{-30} < 2^{-104} \quad &(\rho=\tfrac{1}{2}, q=162), \qquad
-  \bigl(\tfrac{5301}{10000}\bigr)^{81} \cdot 2^{-30} < 2^{-104} \quad (\rho=\tfrac{1}{4}, q=81),
+  \varepsilon_{\text{aff}}(\tfrac{1}{2}, \tfrac{1}{50}) &= \frac{4}{\eta q_4} + \frac{2^{14} n_{\text{RS}}^2}{\rho^3 \eta^{10} q_4^2} < 2^{-116}, \\
+  \bigl(\tfrac{7272}{10000}\bigr)^{162} \cdot 2^{-30} &< 2^{-104} \quad (\rho=\tfrac{1}{2}, q=162), \\
+  \bigl(\tfrac{5301}{10000}\bigr)^{81} \cdot 2^{-30} &< 2^{-104} \quad (\rho=\tfrac{1}{4}, q=81),
 \end{align}
 whereas the classical scalar factor satisfies $n_{\text{RS}}^2 / q_4 > 2^{-76} \gg 2^{-100}$ (\texttt{scalar\_fp4\_breaks\_100bit}). Furthermore, for any equal-length witness $g$ and mask $r$ and challenge $\rho$, $\sum (g + \rho r) \equiv \sum g + \rho \sum r \pmod p$ (\texttt{zk\_masked\_sumcheck\_mod\_koalaBear}).
 \end{theorem}
@@ -190,7 +193,7 @@ whereas the classical scalar factor satisfies $n_{\text{RS}}^2 / q_4 > 2^{-76} \
 
 Table~\ref{tab:lean_all} catalogs every Lean~4.37.0 module, its audited headline and total theorem counts, all 3 emitted standalone per-layer certificates (\texttt{lean/certs/*.lean}), and all 8 failing negative controls (\texttt{lean/neg/*.lean}). On warm standalone invocation via \texttt{zklut verify-certs}, each emitted certificate compiles and passes its $6/6$ \texttt{\#print axioms} gate in 0.43--0.54~s (1.33--2.04~s during the full cold sealed benchmark run).
 
-\begin{table}[tbp]
+\begin{table*}[!tb]
 \centering
 \caption{Complete Lean~4.37.0 formal audit ledger: 4 positive modules (\textbf{24/24} audited headline theorems in \texttt{VerifyAxioms.lean}, 48 total), \textbf{3/3} emitted standalone per-layer certificates (6 audited / 7 total each), and \textbf{8/8} failing negative controls (\texttt{rc = 1} elaboration refutation). Allowed axioms: $\mathcal{A} = \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.}
 \label{tab:lean_all}
@@ -198,6 +201,7 @@ Table~\ref{tab:lean_all} catalogs every Lean~4.37.0 module, its audited headline
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llcc@{}}
 \toprule
+\jdheadrow
 \textbf{Module / Cert / Negative Control} & \textbf{Certified Law or Refuted Bug} & \textbf{Theorems / Status} & \textbf{Axioms} \\
 \midrule
 \texttt{KoalaBearAndK4.lean} (\texttt{T1}) & Prime $p$, $2$-adicity $24$, 4,096-pair $K(4)$ $\mathrm{FWHT}_{16}$, batch fold & 7 aud / 18 tot (\texttt{rc=0}) & $\subseteq \mathcal{A}$ (2 empty) \\
@@ -219,9 +223,9 @@ Table~\ref{tab:lean_all} catalogs every Lean~4.37.0 module, its audited headline
 \texttt{neg\_t4\_zk\_mask\_sum\_mismatch.lean} & Omitting $\rho \sum r$ from ZK masked sumcheck identity & \textbf{Refuted (\texttt{rc=1})} & Clean \\
 \bottomrule
 \end{tabular}}
-\end{table}
+\end{table*}
 
-In parallel, our Z3 SMT and SymPy suite (\texttt{src/zklut\_frontier/z3\_verify.py}) passes \textbf{9/9} checks: \texttt{Z3-1} (Qwen2.5-7B wrap-free headroom), \texttt{Z3-2a/2b} (Sable Remark~1 unguarded left-shift forgery \texttt{sat} and guarded left-shift soundness \texttt{unsat} for all $1 \le S \le 2^{14}$), \texttt{Z3-3a/3b} (loose right-shift forgery \texttt{sat} and shift-tight right-shift soundness \texttt{unsat} for all $1 \le S \le 2^{14}$), \texttt{Z3-4a/4b} (chunked LogUp non-wrap \texttt{unsat} vs.\ unchunked wrap \texttt{sat}), \texttt{SymPy-1} (primality of $p$, irreducibility of $X^4-3$ and $X^8-3$, and exact rational $\ge 104$-bit PQ soundness), and \texttt{SymPy-2} (exact symbolic expansion of affine-combiner BaseFold folding and ZK mask linearity with zero residual).
+In parallel, our Z3 SMT and SymPy suite (\texttt{src/\allowbreak zklut\_\allowbreak frontier/\allowbreak z3\_\allowbreak verify.py}) passes \textbf{9/9} checks: \texttt{Z3-1} (Qwen2.5-7B wrap-free headroom), \texttt{Z3-2a/2b} (Sable Remark~1 unguarded left-shift forgery \texttt{sat} and guarded left-shift soundness \texttt{unsat} for all $1 \le S \le 2^{14}$), \texttt{Z3-3a/3b} (loose right-shift forgery \texttt{sat} and shift-tight right-shift soundness \texttt{unsat} for all $1 \le S \le 2^{14}$), \texttt{Z3-4a/4b} (chunked LogUp non-wrap \texttt{unsat} vs.\ unchunked wrap \texttt{sat}), \texttt{SymPy-1} (primality of $p$, irreducibility of $X^4-3$ and $X^8-3$, and exact rational $\ge 104$-bit PQ soundness), and \texttt{SymPy-2} (exact symbolic expansion of affine-combiner BaseFold folding and ZK mask linearity with zero residual).
 
 % ============================================================================
 \section{Header-Only C++20 \texttt{AVX-512F} / \texttt{AVX2} / Scalar Engine \& Parity}
@@ -235,7 +239,7 @@ To maximize portability across AVX-512 silicon without requiring \texttt{AVX-512
 Crucially, \texttt{fwht16\_fp\_zmm} keeps all 16 lanes of a $K(4)$ block resident inside a \emph{single} 512-bit \texttt{ZMM} register across all four butterfly stages ($h \in \{1, 2, 4, 8\}$) using in-register shuffles (\texttt{\_mm512\_shuffle\_epi32}, \texttt{\_mm512\_shuffle\_i32x4}) and mask blends (\texttt{0xAAAA}, \texttt{0xCCCC}, \texttt{0xF0F0}, \texttt{0xFF00}) with zero memory traffic and zero multiplications. Computing all 256 signed $K(4)$ LUT entries requires just 8 register mask-blends against \texttt{kK4Masks[0..7]} and vector negations. Vectorized radix-2 Cooley--Tukey NTT (\texttt{ntt\_fp\_inplace}), spec-compliant multi-chunk BLAKE3~\cite{oconnor2020blake3}, domain-separated Fiat--Shamir transcripts (\texttt{ZKLUT-FS-v1:}), salted Merkle trees, and \texttt{std::barrier}-synchronized crossover benchmarks run natively in the same header suite.
 
 \paragraph{Bit-Exact Cross-ISA \& Cross-Language Parity.}
-All \textbf{34} tests in the repository (\texttt{tests/test\_lean\_phase0.py}, \texttt{tests/test\_phase1\_zklut.py}, \texttt{tests/test\_dropin\_shim.py}) verify bit-exact agreement across \texttt{AVX-512F}, \texttt{AVX2}, scalar C++20, and the pure-Python reference (\texttt{koalabear\_ref.py}):
+All \textbf{34} tests in the repository (\texttt{tests/\allowbreak test\_\allowbreak lean\_\allowbreak phase0.py}, \texttt{tests/\allowbreak test\_\allowbreak phase1\_\allowbreak zklut.py}, \texttt{tests/\allowbreak test\_\allowbreak dropin\_\allowbreak shim.py}) verify bit-exact agreement across \texttt{AVX-512F}, \texttt{AVX2}, scalar C++20, and the pure-Python reference (\texttt{koalabear\_\allowbreak ref.py}):
 \begin{itemize}
   \item \textbf{Field \& LUT parity:} \texttt{0 / 4,099} KoalaBear $\mathbb{F}_p$ multiply mismatches (including boundary values $0, 1, p-2, p-1$ across \texttt{AVX-512F} == \texttt{AVX2} == scalar == Python); \texttt{0 / 515} SoA $\mathbb{F}_{p^4}$ Karatsuba mismatches; \texttt{0 / 256} $K(4)$ $\mathrm{FWHT}_{16}$ LUT mismatches; \texttt{0 / 256} radix-2 NTT mismatches.
   \item \textbf{Cryptographic transcript \& PCS parity:} \texttt{6 / 6} official BLAKE3 test vectors ($0, 1, 64, 1024, 1025, 2048$ bytes); bit-exact Fiat--Shamir challenge, 32-byte state, and BLAKE3 compression-count parity on a 1,500-byte payload; bit-exact \texttt{open\_weight} Affine BaseFold parity (\texttt{commit\_root}, \texttt{eval\_val}, \texttt{proof\_bytes}, \texttt{prover\_b3}, \texttt{verifier\_b3}); and \texttt{0 / 256} \texttt{PCLMULQDQ} vs.\ scalar mismatches in \texttt{gf128\_control.hpp}.
@@ -245,13 +249,13 @@ All \textbf{34} tests in the repository (\texttt{tests/test\_lean\_phase0.py}, \
 \section{Empirical Benchmarks, Security \& Real-Weight Qwen2.5 Evaluation}
 % ============================================================================
 
-Every quantitative result below is pinned to \texttt{bench/sealed\_manifest.json}, \texttt{bench/phase1\_results.json}, and \texttt{bench/phase1\_report.md} (manifest SHA-256 \texttt{adeaada6\allowbreak 00510096\allowbreak bd168244\allowbreak 7cfc4680\allowbreak 61129348\allowbreak 531cd688\allowbreak 7cc2b4a5\allowbreak 36159078}, total wall time \texttt{360.42~s}, \texttt{0~B} GPU, \texttt{CUDA\_VISIBLE\_\allowbreak DEVICES=-1}, Ollama \texttt{size\_vram == 0}, $n_{\text{boot}} = 5{,}000$ paired cluster bootstrap 95\% CIs).
+Every quantitative result below is pinned to \texttt{bench/\allowbreak sealed\_\allowbreak manifest.json}, \texttt{bench/\allowbreak phase1\_\allowbreak results.json}, and \texttt{bench/\allowbreak phase1\_\allowbreak report.md} (manifest SHA-256 \texttt{adeaada6\allowbreak 00510096\allowbreak bd168244\allowbreak 7cfc4680\allowbreak 61129348\allowbreak 531cd688\allowbreak 7cc2b4a5\allowbreak 36159078}, total wall time \texttt{360.42~s}, \texttt{0~B} GPU, \texttt{CUDA\_VISIBLE\_\allowbreak DEVICES=-1}, Ollama \texttt{size\_vram == 0}, $n_{\text{boot}} = 5{,}000$ paired cluster bootstrap 95\% CIs).
 
 \subsection{Post-Quantum Soundness \& Characteristic-2 Carry-Tax Control}
 
 Table~\ref{tab:sound_gf} summarizes both the exact post-quantum soundness parameters at $n = 2^{24}$ with $30$-bit PoW grinding and the standalone $\mathrm{GF}(2^{128})$ carry-tax falsification experiment ($200{,}000$ 24-bit integer additions). Replacing scalar combiners with affine combiners~\cite{chiesa2026affine} recovers \textbf{+162 bits} of proximity-gap soundness over $\mathbb{F}_{p^4}$ ($-57.52$ bits $\to$ $104.48$ bits at $\rho=1/2, q=162$ and $104.19$ bits at $\rho=1/4, q=81$). Meanwhile, the characteristic-2 control confirms that although a single raw \texttt{PCLMULQDQ} $\mathrm{GF}(2^{128})$ multiply executes in $15.652$~ns, synthesizing a 24-bit ripple-carry integer adder costs $48$ nonlinear binary multiplications ($265.172$~ns/add) vs.\ $0$ multiplications ($0.054$~ns/add) in AVX-512F KoalaBear---a \textbf{4,902.7$\times$} wall-clock carry tax.
 
-\begin{table}[tbp]
+\begin{table*}[!tb]
 \centering
 \caption{Post-quantum soundness audit ($n_{\text{RS}} = 2^{24}$, $|\mathbb{F}_{p^4}| \approx 2^{123.95}$, $30$-bit PoW) and standalone $\mathrm{GF}(2^{128})$ \texttt{PCLMULQDQ} vs.\ KoalaBear 24-bit integer addition carry-tax control (\texttt{bench/phase1\_results.json}).}
 \label{tab:sound_gf}
@@ -259,6 +263,7 @@ Table~\ref{tab:sound_gf} summarizes both the exact post-quantum soundness parame
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
+\jdheadrow
 \textbf{Soundness Profile / Carry Control} & \textbf{Rate / Width} & \textbf{Queries / Ops} & \textbf{$\log_2 \varepsilon_{\text{aff}}$} & \textbf{$\log_2 \varepsilon_{\text{query}}$} & \textbf{Effective Bits / Wall} & \textbf{Status} \\
 \midrule
 $\mathbb{F}_{p^4}$ Affine BaseFold (\texttt{rho\_half}) & $\rho = 1/2, \eta = 0.02$ & $q = 162$, 30b PoW & $-116.31$ & $-104.48$ & \textbf{104.48-bit PQ} & \textbf{PASS ($\ge 104$b)} \\
@@ -269,13 +274,13 @@ $\mathrm{GF}(2^{128})$ \texttt{PCLMULQDQ} 24b Add & 24-bit ripple-carry & 48 cha
 KoalaBear $\mathbb{F}_p$ \texttt{AVX-512F} 24b Add & Carry-free mod $p$ & 0 muls / add & \multicolumn{2}{c}{SoA $\mathbb{F}_{p^4}$ mul: $2.143$~ns} & \textbf{0.054~ns / add} & \textbf{4,902.7$\times$ faster} \\
 \bottomrule
 \end{tabular}}
-\end{table}
+\end{table*}
 
 \subsection{Dual-Baseline \texorpdfstring{$512 \times 512$}{512x512} Crossover Sweep (1T \& 8T)}
 
 To isolate both the extension-field win ($\mathbb{F}_{p^4}$ vs.\ $\mathbb{F}_{p^8}$) and the lookup-compression win ($K(4)$ vs.\ dense INT8), we benchmark ZKLUT natively in C++20 \texttt{AVX-512F} against \emph{two} apples-to-apples dense linear sumcheck baselines running in the exact same binary: (a) \texttt{Sable-Fp8} (paper baseline) and (b) ablated \texttt{Sable-Fp4-Affine} (giving dense INT8 the same $\mathbb{F}_{p^4}$ field upgrade). Forward inference $Y_{\text{fp}}$ is precomputed before starting prover timers so all three systems prove identical $(X, W, Y)$ witnesses across 12 paired clusters ($n_{\text{boot}} = 5{,}000$). Table~\ref{tab:crossover} presents the complete single-thread ($1\text{T}$) sweep alongside representative 8-thread ($8\text{T}$) rows.
 
-\begin{table}[tbp]
+\begin{table*}[!tb]
 \centering
 \caption{Apples-to-apples $512 \times 512$ native C++20 \texttt{AVX-512F} crossover sweep ($n_{\text{boot}} = 5{,}000$ paired cluster bootstrap 95\% CIs) against \texttt{Sable-Fp8} and ablated \texttt{Sable-Fp4-Affine}, plus analytical \texttt{Qwen2.5-7B} MLP ($18944 \times 3584$) ratios. Bold highlights speedups $>1\times$; \texttt{S=8}, \texttt{B=256}, and thin \texttt{8T} row shards mark explicit honest crossover boundaries.}
 \label{tab:crossover}
@@ -283,6 +288,7 @@ To isolate both the extension-field win ($\mathbb{F}_{p^4}$ vs.\ $\mathbb{F}_{p^
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}cccrrrrrrrr@{}}
 \toprule
+\jdheadrow
 \textbf{Thr} & \textbf{$S$} & \textbf{$B$} & \textbf{ZKLUT (ms)} & \textbf{\texttt{Fp8} (ms)} & \textbf{\texttt{Fp4} (ms)} & \textbf{vs.\ \texttt{Sable-Fp8} [95\% CI]} & \textbf{vs.\ \texttt{Sable-Fp4} [95\% CI]} & \textbf{Commit $\downarrow$} & \textbf{7B Anal.\ vs.\ Fp8 / Fp4} \\
 \midrule
 1T & 1 & 1 & 2.193 & 7.223 & 5.132 & \textbf{2.53$\times$} [1.76, 3.49] & \textbf{2.01$\times$} [1.29, 3.32] & \textbf{16.00$\times$} & 13.16$\times$ / 5.44$\times$ \\
@@ -306,7 +312,7 @@ To isolate both the extension-field win ($\mathbb{F}_{p^4}$ vs.\ $\mathbb{F}_{p^
 8T & 8 & 16 & 3.158 & 1.336 & 0.821 & 0.44$\times$ [0.32, 0.58] & 0.23$\times$ [0.18, 0.27] & \textbf{2.00$\times$} & (thin $m_{\text{sub}}=64$ shard) \\
 \bottomrule
 \end{tabular}}
-\end{table}
+\end{table*}
 
 At 1T on $512 \times 512$, ZKLUT beats \emph{both} baselines for $S \in \{1, 2, 5\}$ at $B \in \{1, 16\}$---peaking at \textbf{3.92$\times$} vs.\ \texttt{Sable-Fp8} ($S=1, B=16$) and \textbf{2.01$\times$} vs.\ \texttt{Sable-Fp4-Affine} ($S=1, B=1$), while cutting BLAKE3 compressions from $17{,}468$ to $2{,}550$ ($6.85\times$ fewer hashes) and weight commitments by $16.0\times$. At $S=5, B=16$ (the Qwen2.5-7B Matryoshka QAT operating point), ZKLUT still delivers \textbf{1.37$\times$} vs.\ \texttt{Sable-Fp8}, \textbf{1.31$\times$} vs.\ \texttt{Sable-Fp4-Affine}, and \textbf{3.20$\times$} weight-commit compression. Conversely, the table exposes three clean crossover boundaries: $S=8$ online ops vs.\ dense $\mathbb{F}_{p^4}$, $B=256$ activation hashing (19,906--21,810 ZKLUT BLAKE3 compressions vs.\ 17,471 dense), and 8T thin row-sharding ($m_{\text{sub}}=64$ replicates per-shard $G \times 256$ FWHT/histogram/hash work $8\times$, inflating 8T BLAKE3 compressions to 18,216--98,272).
 
@@ -314,7 +320,7 @@ At 1T on $512 \times 512$, ZKLUT beats \emph{both} baselines for $S \in \{1, 2, 
 
 Table~\ref{tab:basefold} reports all 12 native C++20 BaseFold PCS profiles across $\log_2 n \in \{10, 12, 14\}$ (5 paired trials each, benchmark \texttt{pow\_bits = 8}). Switching from $\rho = 1/2, q = 162$ to $\rho = 1/4, q = 81$ slashes proof size by \textbf{43\%--45\%} (e.g., $1{,}277.50 \to 710.19$~KiB at $\log_2 n = 14$ \texttt{open\_weight}; $1{,}662.32 \to 907.69$~KiB \texttt{zk\_blinded}) and cuts verifier latency by \textbf{30\%--56\%} ($25.308 \to 13.913$~ms at $\log_2 n = 14$ \texttt{zk\_blinded}), while doubling RS-NTT codeword width increases prover latency by 1.7$\times$--2.1$\times$.
 
-\begin{table}[tbp]
+\begin{table*}[!tb]
 \centering
 \caption{Native C++20 \texttt{AVX-512F} Dual-Mode $\mathbb{F}_{p^4}$ Affine-Combiner BaseFold PCS sweep across $\log_2 n \in \{10, 12, 14\}$ (\texttt{bench/phase1\_results.json}; 5 paired trials, \texttt{pow\_bits = 8}).}
 \label{tab:basefold}
@@ -322,6 +328,7 @@ Table~\ref{tab:basefold} reports all 12 native C++20 BaseFold PCS profiles acros
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}clcccccc@{}}
 \toprule
+\jdheadrow
 \textbf{$\log_2 n$} & \textbf{Profile} & \textbf{Mode} & \textbf{Prover p50 (ms)} & \textbf{Verifier p50 (ms)} & \textbf{Proof Size (KiB)} & \textbf{Prover BLAKE3} & \textbf{Verifier BLAKE3} \\
 \midrule
 10 & \texttt{rho\_half\_q162\_open} & \texttt{open\_weight} & 5.489 & 10.824 & 710.19 & 12,710 & 45,495 \\
@@ -340,13 +347,13 @@ Table~\ref{tab:basefold} reports all 12 native C++20 BaseFold PCS profiles acros
 14 & \texttt{rho\_quarter\_q81\_zk} & \texttt{zk\_blinded} & 521.970 & 13.913 & 907.69 & 1,180,276 & 55,739 \\
 \bottomrule
 \end{tabular}}
-\end{table}
+\end{table*}
 
 \subsection{Real-Weight Qwen2.5-0.5B \& Qwen2.5-7B Proofs and WikiText-2 Fidelity}
 
 We evaluate real read-only \texttt{SphereLUT} \texttt{.slm} checkpoints of \texttt{Qwen2.5-0.5B} ($24$ layers, $S \in \{8,4\}$) and \texttt{Qwen2.5-7B} ($S \in \{5,4\}$) on \texttt{wikitext-2-raw-v1} (\texttt{test-00000-of-00001.parquet}, strictly \texttt{0~B} GPU). Table~\ref{tab:qwen_proofs} reports all 8 real-weight \texttt{L0.q} proofs ($B = 16$ real embedding tokens; BaseFold openings over a representative $2^{12}$ multilinear witness slice; full 7-projection block weight-commit reductions).
 
-\begin{table}[tbp]
+\begin{table*}[!tb]
 \centering
 \caption{Real-weight \texttt{Qwen2.5-0.5B} and \texttt{Qwen2.5-7B} native \texttt{L0.q} layer proofs ($B = 16$, both \texttt{open\_weight} and \texttt{zk\_blinded}; 100\% verified) and full 7-projection transformer block weight-commitment compression (\texttt{bench/phase1\_results.json}).}
 \label{tab:qwen_proofs}
@@ -354,6 +361,7 @@ We evaluate real read-only \texttt{SphereLUT} \texttt{.slm} checkpoints of \text
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lllccccccc@{}}
 \toprule
+\jdheadrow
 \textbf{Model} & \textbf{Layer ($S$)} & \textbf{Mode} & \textbf{WH-LogUp} & \textbf{BF $\rho=\tfrac{1}{2}$ P/V} & \textbf{Size} & \textbf{BF $\rho=\tfrac{1}{4}$ P/V} & \textbf{Size} & \textbf{Block $W$ Elems} & \textbf{Commit $\downarrow$} \\
  & & & \textbf{(ms)} & \textbf{(ms)} & \textbf{(KiB)} & \textbf{(ms)} & \textbf{(KiB)} & \textbf{($K(4)$ vs.\ Dense)} & \\
 \midrule
@@ -368,7 +376,7 @@ Qwen2.5-7B & \texttt{L0.q} ($3584^2$, $S=4$) & \texttt{open\_weight} & 211.55 & 
 Qwen2.5-7B & \texttt{L0.q} ($3584^2$, $S=4$) & \texttt{zk\_blinded} & 207.16 & 65.51 / 19.23 & 1,308.7 & 118.53 / 10.61 & 721.1 & 58.26M vs.\ 233.05M & \textbf{4.00$\times$} \\
 \bottomrule
 \end{tabular}}
-\end{table}
+\end{table*}
 
 \paragraph{End-to-End Integer $F_{\mathcal{O}}$ WikiText-2 Fidelity.}
 Across all \textbf{24/24 layers} of \texttt{Qwen2.5-0.5B} ($S = 8$, 64 WikiText-2 test tokens), ZKLUT's zero-float integer $F_{\mathcal{O}}$ achieves \textbf{93.65\%} greedy-token match against the \texttt{.slm} float32 reference and WikiText-2 perplexity \textbf{31.5038} (\textbf{$-4.11\%$} vs.\ \texttt{.slm} float32 \textbf{32.8542}; $+12.81\%$ vs.\ HuggingFace BF16 \textbf{27.9271}), while passing every wrap-free and LogUp audit gate (\texttt{all\_wrap\_free = True}, \texttt{argmax\_logup = True}, \texttt{silu\_logup = True}, \texttt{exp\_logup = True}, $133{,}912$ shift-tight SRA checks, peak accumulator $50{,}494{,}622 \ll p/2 = 1{,}065{,}353{,}216$, a \textbf{21.1$\times$} safety margin). On 2 real transformer blocks of \texttt{Qwen2.5-7B} (32 WikiText-2 tokens, $10{,}050$ SRA checks each), integer $F_{\mathcal{O}}$ achieves hidden-state cosine similarity \textbf{0.998642} at $S=5$ (peak accumulator $28{,}806{,}656$) and \textbf{0.998235} at $S=4$ (peak accumulator $28{,}716{,}128$), with \texttt{all\_wrap\_free = True} throughout.
@@ -377,7 +385,7 @@ Across all \textbf{24/24 layers} of \texttt{Qwen2.5-0.5B} ($S = 8$, 64 WikiText-
 
 Table~\ref{tab:redteam} details all 10 adversarial attacks executed by \texttt{zklut redteam} (\texttt{src/zklut\_frontier/redteam\_suite.py}). Every single attack is rejected fail-closed (\textbf{10/10}), and \texttt{ATK-05}/\texttt{ATK-06} additionally prove non-vacuity by confirming that the unguarded/loose baselines accept the Z3-witnessed mod-$p$ forgeries. On the statistical Zero-Knowledge indistinguishability audit comparing two maximally distinct witnesses matched on their public evaluation ($P_A(z) = P_B(z) = 0$: all-zero Witness~A vs.\ high-entropy random Witness~B across $24$ trials each at $\rho=1/4, q=16$), \textbf{48/48} proofs verify validly, \textbf{48/48} Merkle roots and first-round transcripts are unique (zero determinism leak), and the two-sample Kolmogorov--Smirnov test on flattened opened query payloads and masked triples yields $D = 0.04948$ with $p = 0.72462 > 0.01$ (PASS).
 
-\begin{table}[tbp]
+\begin{table*}[!tb]
 \centering
 \caption{Complete 10-attack cryptographic red-team forgery audit (\texttt{src/zklut\_frontier/redteam\_suite.py}). All 10 attacks are rejected by ZKLUT-Frontier; \texttt{ATK-05} and \texttt{ATK-06} verify that unguarded baselines accept the live Z3 forgeries.}
 \label{tab:redteam}
@@ -385,6 +393,7 @@ Table~\ref{tab:redteam} details all 10 adversarial attacks executed by \texttt{z
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llcc@{}}
 \toprule
+\jdheadrow
 \textbf{ID} & \textbf{Adversarial Forgery Attack} & \textbf{Baseline Vulnerable?} & \textbf{ZKLUT Outcome} \\
 \midrule
 \texttt{ATK-01} & $K(4)$ codeword index flip (\texttt{codes[3,2,1] \^{}= 0x05}) with honest proof/$Y$ & --- & \textbf{Rejected} \\
@@ -399,7 +408,7 @@ Table~\ref{tab:redteam} details all 10 adversarial attacks executed by \texttt{z
 \texttt{ATK-10} & Tampered BaseFold shift-sum triple ($s_{\text{sh}} + 1$) \& final polynomial & --- & \textbf{Rejected} \\
 \bottomrule
 \end{tabular}}
-\end{table}
+\end{table*}
 
 % ============================================================================
 \section{Honest Regime Boundaries \& Limitations}
@@ -414,26 +423,25 @@ Table~\ref{tab:redteam} details all 10 adversarial attacks executed by \texttt{z
 \end{enumerate}
 \end{jdcallout}
 
-% ============================================================================
-\section{Reproducibility, Artifact Availability \& Disclosure}
-% ============================================================================
+\begin{naturemethods}
+\begin{jdreportingcard}
+  \jdreportrow{Hardware \& Policy}{CPU-only (\texttt{CUDA\_VISIBLE\_DEVICES=-1}, \texttt{0~B} GPU, Ollama \texttt{size\_vram == 0}); header-only C++20 \texttt{AVX-512F}/\texttt{AVX2}/scalar (\texttt{/fp:precise}).}
+  \jdreportrow{Formal Proofs}{24/24 audited Pure-\texttt{Init} Lean~4.37.0 theorems (48 total), 8/8 failing negative controls (\texttt{rc=1}), 3/3 emitted layer certs, and 9/9 Z3/SymPy checks (closing \texttt{Z3-3a}).}
+  \jdreportrow{PQ Security \& Parity}{\textbf{104.48-bit} ($\rho=1/2$) / \textbf{104.19-bit} ($\rho=1/4$) PQ BaseFold; \texttt{0/4{,}099} KoalaBear diffs; \textbf{10/10} red-team rejections; ZK KS $p=0.7246$ ($48/48$ unique).}
+  \jdreportrow{Real-Weight Fidelity}{\textbf{3.92$\times$} vs.\ \texttt{Sable-Fp8}, \textbf{2.01$\times$} vs.\ \texttt{Sable-Fp4}; \textbf{93.65\%} greedy match on 24L \texttt{Qwen2.5-0.5B} (PPL \texttt{31.5038}); \textbf{0.998642} cosine on \texttt{Qwen2.5-7B} ($S=5$).}
+\end{jdreportingcard}
 
-All source code, Pure-\texttt{Init} Lean~4.37.0 proofs, emitted certificates, negative controls, C++20 headers, sealed manifests, and reproducible benchmarks are archived permanently under Version DOI \href{https://doi.org/10.5281/zenodo.25274222}{\texttt{10.5281/\allowbreak zenodo.25274222}} (Concept DOI \href{https://doi.org/10.5281/zenodo.25274221}{\texttt{10.5281/\allowbreak zenodo.25274221}}) and hosted at \href{https://github.com/inSeas0n/zklut-frontier}{\texttt{github.com/\allowbreak inSeas0n/zklut-frontier}}. Every verification gate reproduces strictly on CPU (\texttt{CUDA\_VISIBLE\_\allowbreak DEVICES=-1}) via:
-\begin{itemize}
-  \item \textbf{Lean~4.37.0 Tower \& Axiom Gate:} Run \texttt{lake -d lean build}, followed by \texttt{lake -d lean env lean} with \texttt{-D warningAsError=true} and \texttt{-D warn.sorry=true} on \texttt{lean/VerifyAxioms.lean}.
-  \item \textbf{Parity, Z3/SymPy, Red-Team, \texttt{SLM1} \& CLI:} Run \texttt{uv sync --extra dev}, \texttt{uv run --no-sync python -m pytest -v} (34 tests), and \texttt{uv run --no-sync zklut} (\texttt{verify-certs}, \texttt{redteam}, \texttt{soundness}, \texttt{audit-summary}).
-  \item \textbf{Drop-In Gate (\texttt{shim.py}):} \texttt{prove\_linear\_layer}, \texttt{verify\_linear\_layer}, and \texttt{emit\_layer\_lean\_cert} fail closed via \texttt{ZklutVerificationError} on any witness mismatch, wrap overflow, or Lean failure.
-\end{itemize}
+\natavail{Reproducibility and drop-in gate}{Every verification gate reproduces strictly on CPU (\texttt{CUDA\_VISIBLE\_DEVICES=-1}) via \texttt{lake -d lean build \&\& lake -d lean env lean -D warningAsError=true -D warn.sorry=true lean/VerifyAxioms.lean}, \texttt{uv sync --extra dev \&\& uv run --no-sync python -m pytest -v} (34 tests), and \texttt{uv run --no-sync zklut} (\texttt{verify-certs}, \texttt{redteam}, \texttt{soundness}, \texttt{audit-summary}). In Python pipelines, \texttt{prove\_linear\_layer}, \texttt{verify\_linear\_layer}, and \texttt{emit\_layer\_lean\_cert} (\texttt{shim.py}) fail closed via \texttt{ZklutVerificationError}.}
 
-\paragraph{Hybrid Licensing.}
-Source code (\texttt{include/}, \texttt{src/}, \texttt{bench/*.py}, \texttt{tests/}) is licensed under \textbf{MIT} (\texttt{LICENSE}); formal Lean~4.37.0 proofs, emitted layer certificates, and sealed audit datasets (\texttt{lean/}, \texttt{bench/sealed\_manifest.json}, \texttt{bench/phase1\_results.json}, \texttt{bench/phase1\_report.md}) are dedicated under \textbf{CC0-1.0} (\texttt{LICENSE-DATA-CC0}); and this monograph and figures (\texttt{paper/}) are licensed under \textbf{CC-BY-4.0} (\texttt{LICENSE-DOCS-CC-BY-4.0}).
+\natavail{Code, proof, and data availability}{All source code, Pure-\texttt{Init} Lean~4.37.0 proofs, emitted certificates, negative controls, C++20 headers, sealed manifests, and benchmark reports are archived at \url{https://github.com/inSeas0n/zklut-frontier} and on Zenodo under Version DOI \href{https://doi.org/10.5281/zenodo.25274222}{10.5281/zenodo.25274222} (Concept DOI \href{https://doi.org/10.5281/zenodo.25274221}{10.5281/zenodo.25274221}). Code (\texttt{include/}, \texttt{src/}, \texttt{bench/*.py}, \texttt{tests/}) is licensed under MIT (\texttt{LICENSE}), formal proofs and sealed audit datasets under CC0-1.0 (\texttt{LICENSE-DATA-CC0}), and this manuscript and figures under CC-BY-4.0 (\texttt{LICENSE-DOCS-CC-BY-4.0}).}
 
-\paragraph{Affiliation \& AI Assistance Disclaimer.}
-This work is independent research by Jordan D.\ Endres (ORCID \href{https://orcid.org/0009-0007-1081-324X}{\texttt{0009-0007-1081-324X}}) and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, or Alphabet Inc. Any references to Gemini or Google products denote third-party tools used or evaluated; all trademarks belong to their respective owners. Developed with AI assistance from Gemini~4 Neon~xHigh; all mathematical theorems, Z3/SymPy proofs, emitted Pure-\texttt{Init} Lean~4.37.0 certificates, cryptographic red-team tests, and C++20/Python verification suites were independently machine-checked locally on CPU.
+\natavail{AI assistance and affiliation disclaimer}{Developed with AI assistance from Gemini~4 Neon~xHigh; all 24 audited Lean~4.37.0 theorems, 8 failing negative controls, 3 emitted layer certificates, 9 Z3/SymPy proofs, 10 cryptographic red-team tests, and C++20/Python verification suites were independently machine-checked locally on CPU. This work is independent research by Jordan~D.\ Endres (ORCID \href{https://orcid.org/0009-0007-1081-324X}{\texttt{0009-0007-1081-324X}}) and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. This manuscript is a self-published independent preprint; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.}
+\end{naturemethods}
 
-{\small
+{\footnotesize
 \bibliographystyle{plain}
 \bibliography{references}
 }
 
+\balance
 \end{document}
