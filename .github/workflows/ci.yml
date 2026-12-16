@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-all-cpu:
+    runs-on: ubuntu-latest
+    env:
+      CUDA_VISIBLE_DEVICES: "-1"
+      ZKLUT_LEAN_MAX_SECONDS: "15.0"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify LF Endings & SHA256SUMS.txt
+        run: |
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Setup Lean 4.37.0 (elan)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Setup uv & Python
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.14"
+
+      - name: Build Native C++20 Shared Libraries (Scalar / AVX2 / AVX-512)
+        run: |
+          mkdir -p build
+          CLMUL_FLAGS=""
+          if grep -q pclmulqdq /proc/cpuinfo && grep -q sse4_1 /proc/cpuinfo; then
+            CLMUL_FLAGS="-mpclmul -msse4.1"
+          fi
+          AVX2_FLAGS=""
+          if grep -q avx2 /proc/cpuinfo; then
+            AVX2_FLAGS="-mavx2"
+          fi
+          AVX512_FLAGS="$AVX2_FLAGS"
+          if grep -q avx512f /proc/cpuinfo && grep -q avx512dq /proc/cpuinfo && grep -q avx512vl /proc/cpuinfo; then
+            AVX512_FLAGS="-mavx512f -mavx512dq -mavx512vl"
+          fi
+          g++ -O3 -std=c++20 -ffp-contract=off -shared -fPIC -Iinclude $CLMUL_FLAGS src/native/zklut_native.cpp -o build/zklut_native_scalar.so -pthread
+          g++ -O3 -std=c++20 -ffp-contract=off -shared -fPIC -Iinclude $AVX2_FLAGS $CLMUL_FLAGS src/native/zklut_native.cpp -o build/zklut_native_avx2.so -pthread
+          g++ -O3 -std=c++20 -ffp-contract=off -shared -fPIC -Iinclude $AVX512_FLAGS $CLMUL_FLAGS src/native/zklut_native.cpp -o build/zklut_native_avx512.so -pthread
+
+      - name: Verify Lean 4.37.0 Pure-Init T1-T4 Tower & Axiom Gate
+        run: |
+          lake -d lean build
+          lake -d lean env lean -D warningAsError=true -D warn.sorry=true lean/VerifyAxioms.lean
+
+      - name: Verify Python, Z3/SymPy, Native Parity, Synthetic SLM1, Red-Team & CLI
+        run: |
+          uv sync --extra dev
+          uv run --no-sync ruff check src tests bench
+          uv run --no-sync ty check src tests bench
+          uv run --no-sync python -m pytest -v
+          uv run --no-sync zklut verify-certs --max-seconds 15.0
+          uv run --no-sync zklut soundness
+          uv run --no-sync zklut audit-summary

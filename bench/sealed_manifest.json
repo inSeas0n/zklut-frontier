@@ -1,0 +1,55 @@
+{
+  "manifest_version": "zklut-frontier-phase1-sealed-v1",
+  "sealed_date_utc": "2026-12-15",
+  "gpu_policy": "STRICT_ZERO_BYTES_GPU (CUDA_VISIBLE_DEVICES=-1, Ollama size_vram==0)",
+  "seed": 20261215,
+  "bootstrap": {
+    "method": "paired_cluster_bootstrap",
+    "n_boot": 5000,
+    "ci_level": 0.95
+  },
+  "crossover_sweep": {
+    "stages": [1, 2, 4, 5, 8],
+    "batches": [1, 16, 256],
+    "matrix_m": 512,
+    "matrix_k": 512,
+    "paired_clusters": 12,
+    "thread_counts": [1, 8],
+    "baselines": ["Sable-Fp8", "Sable-Fp4-Affine"],
+    "expected_honest_crossover_stage": 8
+  },
+  "basefold_pcs_sweep": {
+    "log_n_sizes": [10, 12, 14],
+    "profiles": [
+      {"name": "rho_half_q162_open", "rate_inv": 2, "num_queries": 162, "pow_bits": 8, "zk_blinded": false},
+      {"name": "rho_half_q162_zk", "rate_inv": 2, "num_queries": 162, "pow_bits": 8, "zk_blinded": true},
+      {"name": "rho_quarter_q81_open", "rate_inv": 4, "num_queries": 81, "pow_bits": 8, "zk_blinded": false},
+      {"name": "rho_quarter_q81_zk", "rate_inv": 4, "num_queries": 81, "pow_bits": 8, "zk_blinded": true}
+    ],
+    "paired_trials": 5,
+    "production_soundness_n_rs": 16777216,
+    "production_pow_bits": 30
+  },
+  "gf128_control": {
+    "int_width_bits": 24,
+    "num_adds": 200000
+  },
+  "real_model_evals": {
+    "wikitext2_split": "wikitext-2-raw-v1/test-00000-of-00001.parquet",
+    "qwen25_0p5b": {
+      "slm_path": "qwen25_0p5b_k4_8st_distill7b.slm",
+      "hf_repo": "models--Qwen--Qwen2.5-0.5B",
+      "num_layers": 24,
+      "stages_eval": [8, 4],
+      "wikitext2_tokens": 64
+    },
+    "qwen25_7b": {
+      "slm_path": "qwen25_7b_k4_5st_2.56b_matryoshka_qat.slm",
+      "hf_repo": "models--Qwen--Qwen2.5-7B",
+      "layer_proof_indices": [0],
+      "stages_eval": [5, 4],
+      "wikitext2_tokens": 32,
+      "block_ladder_layers": 2
+    }
+  }
+}

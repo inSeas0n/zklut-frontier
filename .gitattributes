@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.hpp text eol=lf
+*.cpp text eol=lf
+*.lean text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.cff text eol=lf
+*.svg text eol=lf
+*.txt text eol=lf
+*.ps1 text eol=lf
+LICENSE text eol=lf
+LICENSE-DATA-CC0 text eol=lf

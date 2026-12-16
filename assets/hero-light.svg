@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 412" width="900" height="412" role="img" aria-label="ZKLUT-Frontier v1.0.0: Proof-Carrying Post-Quantum Lookup-Native zkML">
+  <defs>
+    <linearGradient id="zk-l-top" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1A73E8"/>
+      <stop offset="33%" stop-color="#EA4335"/>
+      <stop offset="66%" stop-color="#FABB05"/>
+      <stop offset="100%" stop-color="#00C86B"/>
+    </linearGradient>
+    <linearGradient id="zk-l-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F4F7FC"/>
+    </linearGradient>
+    <clipPath id="zk-l-clip">
+      <rect x="2" y="2" width="896" height="408" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#zk-l-clip)">
+    <rect x="2" y="2" width="896" height="408" rx="18" fill="url(#zk-l-bg)" stroke="#DCE3EE" stroke-width="1.5"/>
+    <rect x="2" y="2" width="896" height="5" fill="url(#zk-l-top)"/>
+    <text x="34" y="54" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="36" font-weight="700" fill="#18202C">ZKLUT-Frontier</text>
+    <rect x="314" y="29" width="84" height="28" rx="14" fill="#E8F0FE" stroke="#C5DAFC" stroke-width="1"/>
+    <text x="356" y="48" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#1A73E8">v1.0.0</text>
+    <rect x="410" y="29" width="118" height="28" rx="14" fill="#E6F8EF" stroke="#B6ECD0" stroke-width="1"/>
+    <text x="469" y="48" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#0D7A44">0 B GPU · CPU</text>
+    <text x="34" y="88" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="16" font-weight="500" fill="#465366">Proof-Carrying Post-Quantum Lookup-Native zkML (K(4) FWHT16 + WH-LogUp-GKR + Affine BaseFold)</text>
+
+    <g transform="translate(34,116)">
+      <rect width="406" height="120" rx="14" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1.2"/>
+      <text x="20" y="32" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#1A73E8">ZERO-TCB LEAN 4.37.0 + Z3</text>
+      <text x="20" y="72" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="28" font-weight="700" fill="#18202C">24 / 24 + 3 / 3 Certs</text>
+      <text x="20" y="100" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#505D70">0 Mathlib · 8/8 neg rc=1 · 9/9 Z3/SymPy</text>
+    </g>
+
+    <g transform="translate(460,116)">
+      <rect width="406" height="120" rx="14" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1.2"/>
+      <text x="20" y="32" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#7C3AED">POST-QUANTUM AFFINE BASEFOLD</text>
+      <text x="20" y="72" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="28" font-weight="700" fill="#18202C">104.5-bit PQ · 16x ↓</text>
+      <text x="20" y="100" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#505D70">Open + ZK blinded vs -57.5b broken scalar Fp4</text>
+    </g>
+
+    <g transform="translate(34,252)">
+      <rect width="406" height="120" rx="14" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1.2"/>
+      <text x="20" y="32" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#0D7A44">AVX-512 K(4) + CARRY-TAX CONTROL</text>
+      <text x="20" y="72" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="28" font-weight="700" fill="#18202C">3.92x Fp8 · 4,903x GF</text>
+      <text x="20" y="100" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#505D70">2.01x vs Sable-Fp4 · 0 mod-p parity drift</text>
+    </g>
+
+    <g transform="translate(460,252)">
+      <rect width="406" height="120" rx="14" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1.2"/>
+      <text x="20" y="32" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#B45309">QWEN2.5-0.5B &amp; 7B + RED-TEAM</text>
+      <text x="20" y="72" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="28" font-weight="700" fill="#18202C">93.7% Match · 10 / 10</text>
+      <text x="20" y="100" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#505D70">24L PPL 31.50 · 7B cos 0.9986 · ZK p=0.725</text>
+    </g>
+
+    <text x="34" y="398" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#5D6B7E">Jordan D. Endres (Independent Researcher) · MIT / CC0-1.0 · KoalaBear Fp4 · Bit-Exact BLAKE3</text>
+  </g>
+</svg>

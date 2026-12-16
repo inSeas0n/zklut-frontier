@@ -1,0 +1,18 @@
+name = "zklut_frontier"
+version = "0.1.0"
+defaultTargets = ["KoalaBearAndK4", "WeightedHistogramLogUp", "WrapFreeAndSRABounds", "AffineBaseFoldSoundness", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "KoalaBearAndK4"
+
+[[lean_lib]]
+name = "WeightedHistogramLogUp"
+
+[[lean_lib]]
+name = "WrapFreeAndSRABounds"
+
+[[lean_lib]]
+name = "AffineBaseFoldSoundness"
+
+[[lean_lib]]
+name = "VerifyAxioms"

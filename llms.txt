@@ -1,0 +1,14 @@
+# ZKLUT-Frontier (`inSeas0n/zklut-frontier`, v1.0.0)
+> Proof-Carrying Post-Quantum Lookup-Native zkML (`K(4)` `FWHT16` + Stage-Collapsed `WH-LogUp-GKR` + Dual-Mode KoalaBear `F_{p^4}` Affine-Combiner BaseFold + Header-Only `C++20 AVX-512` + Pure-`Init` Lean 4.37.0, Strictly `0 B` GPU). Independent research by Jordan D. Endres (ORCID `0009-0007-1081-324X`, https://jordanendres.com); not affiliated with or endorsed by Google LLC or Google DeepMind.
+
+## Core Entrypoints
+- [README.md](README.md): Quickstart, 1-line `prove_linear_layer` / `emit_layer_lean_cert` API, `zklut` CLI reference, and sealed Phase-0/1 tables.
+- [src/zklut_frontier/shim.py](src/zklut_frontier/shim.py) & [src/zklut_frontier/cli.py](src/zklut_frontier/cli.py): Drop-in prover/verifier gate, per-layer Lean emitter, and CLI (`zklut verify-certs|redteam|soundness|audit-summary`).
+- [include/zklut/koalabear.hpp](include/zklut/koalabear.hpp), [include/zklut/k4_fwht16.hpp](include/zklut/k4_fwht16.hpp) & [include/zklut/affine_basefold.hpp](include/zklut/affine_basefold.hpp): Header-only `C++20 AVX-512`/AVX2/scalar KoalaBear `F_p`/`F_{p^4}`/`F_{p^8}`, single-ZMM `FWHT16`, WH-LogUp-GKR, and `GF(2^128)` CLMUL carry-tax control (`4,902.7x`).
+- [lean/VerifyAxioms.lean](lean/VerifyAxioms.lean) & [lean/certs/](lean/certs/): Pure-`Init` Lean 4.37.0 `T1`-`T4` tower (`24/24` theorems, `8/8` failing `lean/neg/*.lean` controls, `3/3` emitted standalone Qwen2.5 layer certs).
+- [bench/phase1_report.md](bench/phase1_report.md): Sealed benchmarks (`104.48`-bit PQ soundness, `3.92x` vs `Sable-Fp8`, `2.01x` vs `Sable-Fp4`, `16x` weight-commit reduction, Qwen2.5-0.5B `93.65%` greedy match / `31.5038` PPL, Qwen2.5-7B `0.998642` cosine, `10/10` red-team).
+
+## Reproducible Verification (`0 B` GPU)
+- `lake -d lean build && lake -d lean env lean -D warningAsError=true -D warn.sorry=true lean/VerifyAxioms.lean`
+- `uv sync --extra dev && uv run --no-sync ruff check src tests bench && uv run --no-sync python -m pytest -v`
+- `uv run --no-sync zklut verify-certs && uv run --no-sync zklut audit-summary`

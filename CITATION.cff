@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use ZKLUT-Frontier or its Lean 4.37.0 proofs/certificates, please cite this work."
+title: "ZKLUT-Frontier: Proof-Carrying Post-Quantum Lookup-Native zkML (K(4) FWHT16 + WH-LogUp-GKR + F_{p^4} Affine-Combiner BaseFold + Pure-Init Lean 4.37.0)"
+version: "1.0.0"
+date-released: "2026-12-16"
+type: software
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+    email: "jdendres93@gmail.com"
+url: "https://jordanendres.com"
+repository-code: "https://github.com/inSeas0n/zklut-frontier"
+license:
+  - MIT
+  - CC0-1.0
+keywords:
+  - zkml
+  - zero-knowledge-proofs
+  - post-quantum-cryptography
+  - basefold
+  - logup-gkr
+  - koalabear
+  - kerdock-code
+  - lean4
+  - avx-512
+  - formal-verification
