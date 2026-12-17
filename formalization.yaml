@@ -1,0 +1,303 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "ZKLUT-Frontier: Proof-Carrying Post-Quantum Lookup-Native zkML (K(4) FWHT16 + WH-LogUp-GKR + F_{p^4} Affine-Combiner BaseFold + Pure-Init Lean 4.37.0)"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib) formalization proving all four core theorem
+    families (T1-T4, 24 audited headline theorems, 48 core theorems, 69 total positive theorems
+    including 3 emitted standalone per-layer Qwen2.5 certificates): KoalaBear prime 2-adicity,
+    4,096-pair exact Kerdock K(4) 8x sign-twisted FWHT16 LUT parity and batch-commuting linearity
+    (T1), stage-collapsed Weighted-Histogram LogUp completeness, unique residue soundness,
+    out-of-range pole detection and chunked non-wrap guard (T2), wrap-free KoalaBear accumulation
+    and shift-tight left/right SRA anti-forgery theorems plus live Z3-witnessed forgery existence
+    proofs (T3), and exact cross-multiplied F_{p^4} Affine-Combiner BaseFold >= 104-bit PQ
+    soundness vs scalar F_{p^4} breakdown and ZK masked sumcheck completeness (T4). Restated and
+    axiom-pinned in lean/Challenge.lean (24 audited theorems, strictly <= {propext,
+    Classical.choice, Quot.sound} with 8 zero-axiom and 1 propext-only, 0 sorryAx, 0 native_decide),
+    independently replayed end-to-end across 5 kernels (Lean 4.37.0, leanchecker-paranoid,
+    nanoda_bin, con-leche, con-ron) and paired with 8 failing negative controls (lean/neg/) and
+    3 emitted standalone per-layer certificates (lean/certs/).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0"
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.LO"
+    - "cs.LG"
+  msc2020:
+    - "94A60"
+    - "68V15"
+    - "68T07"
+    - "11T06"
+
+sources:
+  - title: "ZKLUT-Frontier: Proof-Carrying Post-Quantum Lookup-Native zkML (K(4) FWHT16 + WH-LogUp-GKR + F_{p^4} Affine-Combiner BaseFold + Pure-Init Lean 4.37.0)"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25274222"
+    type: "article"
+    location: "Section 3 (Theorems T1-T4 and Table 1 Complete Lean 4.37.0 Formal Audit Ledger)"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: "Concept DOI: https://doi.org/10.5281/zenodo.25274221; manuscript source at paper/main.tex."
+
+related_formalizations:
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with Patrick Hayden's Palomar minimal-import Challenge.lean,
+      formalization.yaml (v0.4), and comparator.json verification convention (arXiv:2611.21749);
+      mathematically independent post-quantum zkML development using Pure-Init Lean 4.37.0 with
+      zero Mathlib.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: "Pure-Init Lean 4.37.0 Lake build, #guard_msgs exact axiom pinning, 8/8 negative controls, 3/3 emitted layer certs, and agy-verify 5-kernel replay"
+      cost:
+        hardware: "CPU-only Lean 4.37.0 verification (0 B GPU)"
+  notes: >-
+    Research direction, proof architecture, and verification gates were directed and reviewed by
+    Jordan D. Endres with AI assistance from Gemini 4 Neon xHigh; all Lean 4.37.0 theorems,
+    negative controls, emitted layer certificates, and independent external kernel replays
+    (leanchecker-paranoid, nanoda_bin, con-leche, con-ron) were independently machine-checked.
+    Independent research by Jordan D. Endres; not affiliated with, endorsed by, sponsored by, or
+    officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature
+    Portfolio.
+
+status:
+  scope: >-
+    Covers 10 positive Pure-Init Lean 4.37.0 files (4 core T1-T4 proof modules, ZKLUTFrontier.lean
+    umbrella, Challenge.lean, VerifyAxioms.lean, and 3 emitted standalone per-layer certificates
+    in lean/certs/; 69 positive theorems total, 0 sorry, 0 Mathlib) and 8 failing negative
+    controls (lean/neg/). The minimal-import Challenge.lean audits all 24 headline T1-T4 theorems
+    (8 zero-axiom, 1 propext-only, 15 in {propext, Classical.choice, Quot.sound}; 0 sorryAx,
+    0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "lake -d lean build && agy-verify publish-audit --repo zklut-frontier --paranoid --palomar-ready --pretty"
+  main_results:
+    - declaration: "ZKLUT.T1.koalaBearP_eq_formula"
+      file: "lean/KoalaBearAndK4.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T1.koalaBearP_two_adicity"
+      file: "lean/KoalaBearAndK4.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T1.k4_fwht16_exact_on_all_16_basis_and_256_codewords"
+      file: "lean/KoalaBearAndK4.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T1.k4Lut256_add"
+      file: "lean/KoalaBearAndK4.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T1.k4Lut256_scale"
+      file: "lean/KoalaBearAndK4.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T1.batch_commuting_linearity"
+      file: "lean/KoalaBearAndK4.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T1.batch_commuting_k4_fwht16_mod_koalaBear"
+      file: "lean/KoalaBearAndK4.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T2.stage_collapsed_histogram_identity"
+      file: "lean/WeightedHistogramLogUp.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T2.wh_logup_cleared_completeness"
+      file: "lean/WeightedHistogramLogUp.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T2.wh_logup_unique_residue_soundness"
+      file: "lean/WeightedHistogramLogUp.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T2.wh_logup_oor_pole_detection"
+      file: "lean/WeightedHistogramLogUp.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T2.logup_chunk_no_wrap"
+      file: "lean/WeightedHistogramLogUp.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T3.mod_eq_implies_int_eq"
+      file: "lean/WrapFreeAndSRABounds.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T3.qwen7b_mlp_k4_wrap_free"
+      file: "lean/WrapFreeAndSRABounds.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T3.sra_left_shift_sound"
+      file: "lean/WrapFreeAndSRABounds.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T3.sra_right_shift_tight_sound"
+      file: "lean/WrapFreeAndSRABounds.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T3.sra_right_shift_loose_forgery_exists"
+      file: "lean/WrapFreeAndSRABounds.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T3.sra_left_shift_unguarded_forgery_exists"
+      file: "lean/WrapFreeAndSRABounds.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T4.affine_combiner_fp4_rho_half_lt_inv_2_116"
+      file: "lean/AffineBaseFoldSoundness.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T4.query_soundness_rho_half_q162_ge_104bit"
+      file: "lean/AffineBaseFoldSoundness.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T4.query_soundness_rho_quarter_q81_ge_104bit"
+      file: "lean/AffineBaseFoldSoundness.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T4.scalar_fp4_breaks_100bit"
+      file: "lean/AffineBaseFoldSoundness.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T4.zk_masked_sumcheck_completeness"
+      file: "lean/AffineBaseFoldSoundness.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ZKLUT.T4.zk_masked_sumcheck_mod_koalaBear"
+      file: "lean/AffineBaseFoldSoundness.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All 24 audited T1-T4 theorems in lean/Challenge.lean are 100% Pure-Init Lean 4.37.0 (0 Mathlib,
+    0 sorryAx, 0 native_decide, 0 grind), with 8 zero-axiom theorems, 1 propext-only theorem, and
+    15 theorems depending on {propext, Classical.choice, Quot.sound} via standard Init tactics
+    (omega, funext, by_cases) in the untouched published v1.0.0 proof modules. Symbolic field
+    irreducibility (X^4 - 3, X^8 - 3 over KoalaBear) and SMT anti-vacuity checks are verified
+    separately by Z3/SymPy (9/9 in src/zklut_frontier/z3_verify.py), while empirical C++20
+    AVX-512F/AVX2/scalar benchmarks, 10/10 cryptographic red-team tests, and real-weight
+    Qwen2.5-0.5B/7B integer F_O evaluations in bench/ are separately SHA-256 pinned and not claimed
+    as Lean theorems.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified end-to-end via Pure-Init Lean 4.37.0 Lake build (29 jobs, 0 sorry), strict
+    Challenge.lean #guard_msgs exact axiom pinning (24/24 theorems <= {propext, Classical.choice,
+    Quot.sound}, 0 new Classical.choice), isolated temp-file T2-HN1 axiom-pollution rejection tests
+    (sorry and Classical.choice both fail lake env lean), 8/8 failing negative controls (lean/neg/),
+    3/3 emitted standalone per-layer certificates (lean/certs/), full CPU-only pytest suite (0 B GPU),
+    and agy-verify publish-audit --paranoid --palomar-ready --check-ux passing all 5 kernels
+    (lean-kernel-challenge, leanchecker-paranoid, nanoda_bin, con-leche, con-ron).
+
+alignment:
+  namespace: "ZKLUT"
+  statements:
+    - source: "Paper Theorem T1 (KoalaBear Prime, Exact K(4) FWHT16 & Batch-Commuting Linearity)"
+      lean: "ZKLUT.T1.{koalaBearP_eq_formula,koalaBearP_two_adicity,k4_fwht16_exact_on_all_16_basis_and_256_codewords,k4Lut256_add,k4Lut256_scale,batch_commuting_linearity,batch_commuting_k4_fwht16_mod_koalaBear}"
+      file: "lean/KoalaBearAndK4.lean"
+      status: "Proved"
+    - source: "Paper Theorem T2 (WH-LogUp Completeness, Unique Residues, OOR Poles & Chunked Non-Wrap)"
+      lean: "ZKLUT.T2.{stage_collapsed_histogram_identity,wh_logup_cleared_completeness,wh_logup_unique_residue_soundness,wh_logup_oor_pole_detection,logup_chunk_no_wrap}"
+      file: "lean/WeightedHistogramLogUp.lean"
+      status: "Proved"
+    - source: "Paper Theorem T3 (Wrap-Free KoalaBear Accumulation & Shift-Tight SRA Anti-Forgery)"
+      lean: "ZKLUT.T3.{mod_eq_implies_int_eq,qwen7b_mlp_k4_wrap_free,sra_left_shift_sound,sra_right_shift_tight_sound,sra_right_shift_loose_forgery_exists,sra_left_shift_unguarded_forgery_exists}"
+      file: "lean/WrapFreeAndSRABounds.lean"
+      status: "Proved"
+    - source: "Paper Theorem T4 (F_{p^4} Affine-Combiner >= 104-Bit PQ Soundness & ZK Mask Linearity)"
+      lean: "ZKLUT.T4.{affine_combiner_fp4_rho_half_lt_inv_2_116,query_soundness_rho_half_q162_ge_104bit,query_soundness_rho_quarter_q81_ge_104bit,scalar_fp4_breaks_100bit,zk_masked_sumcheck_completeness,zk_masked_sumcheck_mod_koalaBear}"
+      file: "lean/AffineBaseFoldSoundness.lean"
+      status: "Proved"

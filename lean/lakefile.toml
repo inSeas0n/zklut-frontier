@@ -1,6 +1,6 @@
 name = "zklut_frontier"
 version = "0.1.0"
-defaultTargets = ["KoalaBearAndK4", "WeightedHistogramLogUp", "WrapFreeAndSRABounds", "AffineBaseFoldSoundness", "VerifyAxioms"]
+defaultTargets = ["KoalaBearAndK4", "WeightedHistogramLogUp", "WrapFreeAndSRABounds", "AffineBaseFoldSoundness", "ZKLUTFrontier", "Challenge", "VerifyAxioms"]
 
 [[lean_lib]]
 name = "KoalaBearAndK4"
@@ -13,6 +13,12 @@ name = "WrapFreeAndSRABounds"
 
 [[lean_lib]]
 name = "AffineBaseFoldSoundness"
+
+[[lean_lib]]
+name = "ZKLUTFrontier"
+
+[[lean_lib]]
+name = "Challenge"
 
 [[lean_lib]]
 name = "VerifyAxioms"

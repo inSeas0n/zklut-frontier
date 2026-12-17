@@ -1,0 +1,64 @@
+{
+  "schema_version": "palomar-comparator-v1",
+  "challenge_module": "Challenge",
+  "solution_module": "ZKLUTFrontier",
+  "theorem_names": [
+    "ZKLUT.T1.koalaBearP_eq_formula",
+    "ZKLUT.T1.koalaBearP_two_adicity",
+    "ZKLUT.T1.k4_fwht16_exact_on_all_16_basis_and_256_codewords",
+    "ZKLUT.T1.k4Lut256_add",
+    "ZKLUT.T1.k4Lut256_scale",
+    "ZKLUT.T1.batch_commuting_linearity",
+    "ZKLUT.T1.batch_commuting_k4_fwht16_mod_koalaBear",
+    "ZKLUT.T2.stage_collapsed_histogram_identity",
+    "ZKLUT.T2.wh_logup_cleared_completeness",
+    "ZKLUT.T2.wh_logup_unique_residue_soundness",
+    "ZKLUT.T2.wh_logup_oor_pole_detection",
+    "ZKLUT.T2.logup_chunk_no_wrap",
+    "ZKLUT.T3.mod_eq_implies_int_eq",
+    "ZKLUT.T3.qwen7b_mlp_k4_wrap_free",
+    "ZKLUT.T3.sra_left_shift_sound",
+    "ZKLUT.T3.sra_right_shift_tight_sound",
+    "ZKLUT.T3.sra_right_shift_loose_forgery_exists",
+    "ZKLUT.T3.sra_left_shift_unguarded_forgery_exists",
+    "ZKLUT.T4.affine_combiner_fp4_rho_half_lt_inv_2_116",
+    "ZKLUT.T4.query_soundness_rho_half_q162_ge_104bit",
+    "ZKLUT.T4.query_soundness_rho_quarter_q81_ge_104bit",
+    "ZKLUT.T4.scalar_fp4_breaks_100bit",
+    "ZKLUT.T4.zk_masked_sumcheck_completeness",
+    "ZKLUT.T4.zk_masked_sumcheck_mod_koalaBear"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true,
+  "lake_dir": "lean",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "challenge_file": "lean/Challenge.lean",
+  "comparator_hash": "51cac11d4b2e5ae08bdab48da0206eeb0570f45503210c451d588c49a9c3543a",
+  "file_sha256": {
+    "lean/Challenge.lean": "527aadb3f54f529f0390a86a2a243c26ec30bfe54f716da5a021d211176d98ee",
+    "lean/ZKLUTFrontier.lean": "c66ab29e382c9e3c7ec76629411c21b0f2a34b58d5db7e118ac3de90d06f4d55",
+    "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+    "lean/lakefile.toml": "cddbae8100ab185d45df5e39a716c8ab5cf5e56706c9f5b960f0312658d4a101",
+    "lean/lake-manifest.json": "84634a000acd62c27f3ee7acebb133b9fb112c9c0c085b3de983ba3643349ffd"
+  },
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.37.0"
+    ],
+    "paranoid_theorems_checked": 24,
+    "note": "100% Pure-Init Lean 4.37.0 (0 Mathlib, 0 sorryAx, 0 native_decide; 8 zero-axiom, 1 propext-only, 15 <= {propext, Classical.choice, Quot.sound}); full NDJSON export of all 24 Challenge.lean theorems replays cleanly across leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
+    "verify_command": "agy-verify publish-audit --repo zklut-frontier --paranoid --palomar-ready --pretty"
+  }
+}
